@@ -1,0 +1,3754 @@
+<!DOCTYPE html>
+<html lang="es" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <!-- SEO ON-PAGE & CTR OPTIMIZATION -->
+  <title>Catálogo de Suplementos Deportivos | HC Fitness</title>
+  <meta name="description" content="Explora el catálogo de suplementos deportivos HC Fitness en Colombia. Encuentra proteínas, creatinas, aminoácidos, quemadores y más según tu objetivo, nivel y momento de uso." />
+  <meta name="keywords" content="catálogo suplementos deportivos, proteínas colombia, creatina, aminoácidos, quemadores, hc fitness, suplementos colombia" />
+  
+  <!-- OPEN GRAPH / SOCIAL MEDIA -->
+  <meta property="og:title" content="Catálogo de Suplementos Deportivos | HC Fitness" />
+  <meta property="og:description" content="Descubre el catálogo oficial de HC Fitness y filtra suplementos por objetivo, nivel y momento de uso." />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="es_CO" />
+  <meta property="og:url" content="https://catalogo.suplementoshc.com/" />
+  
+  <link rel="canonical" href="https://catalogo.suplementoshc.com/" />
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            hc: {
+              neon: '#B7F000',
+              neonhover: '#A3E635',
+              purple: '#7C3AED',
+              purplehover: '#6D28D9',
+              dark: '#0F172A',
+              surface: '#FFFFFF'
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif']
+          },
+          boxShadow: {
+            'card': '0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06)',
+            'card-hover': '0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05)',
+            'floating': '0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04)'
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #FFFFFF;
+      color: #1F2937;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.3s, color 0.3s;
+    }
+    .dark body {
+      background: radial-gradient(circle at top, #111827 0, #020617 45%, #000000 100%);
+      color: #e5e7eb;
+    }
+    .scrollbar-thin::-webkit-scrollbar { width: 6px; }
+    .scrollbar-thin::-webkit-scrollbar-track { background: transparent; }
+    .scrollbar-thin::-webkit-scrollbar-thumb { background: #D1D5DB; border-radius: 9999px; }
+    .dark .scrollbar-thin::-webkit-scrollbar-thumb { background: #4b5563; }
+    .scrollbar-thin::-webkit-scrollbar-thumb:hover { background: #9CA3AF; }
+    .line-clamp-2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    
+    @keyframes pop {
+      0% { transform: translateX(-50%) scale(1); }
+      50% { transform: translateX(-50%) scale(1.05); }
+      100% { transform: translateX(-50%) scale(1); }
+    }
+    .animate-pop { animation: pop .3s ease-in-out; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fadeIn { animation: fadeIn .3s ease-out; }
+    
+    .skeleton-card { background-color: #F9FAFB; border: 1px solid #E5E7EB; border-radius: 1rem; padding: 0.75rem; }
+    .dark .skeleton-card { background-color: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.05); }
+    .skeleton-pulse { animation: pulse-bg 1.5s infinite; }
+    @keyframes pulse-bg { 0%, 100% { background-color: #F3F4F6; } 50% { background-color: #E5E7EB; } }
+    .dark .skeleton-pulse { animation: pulse-bg-dark 1.5s infinite; }
+    @keyframes pulse-bg-dark { 0%, 100% { background-color: rgba(255, 255, 255, 0.05); } 50% { background-color: rgba(255, 255, 255, 0.1); } }
+
+    /* ESTILOS DEL EMBUDO */
+    .funnel-btn.active {
+      border-color: #B7F000;
+      background-color: rgba(183, 240, 0, 0.05);
+      box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+    }
+    .dark .funnel-btn.active {
+      background-color: rgba(183, 240, 0, 0.1);
+    }
+    .pill-btn.active {
+      background-color: #7C3AED;
+      color: white;
+      border-color: #7C3AED;
+    }
+    .tag-btn.active {
+      opacity: 1;
+      transform: scale(1.05);
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    }
+    .tag-btn { opacity: 0.6; transition: all 0.2s; }
+
+    /* ANIMACIÓN FADE IMÁGENES */
+    .catalog-img {
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+    .catalog-img.loaded {
+      opacity: 1;
+    }
+    .img-skeleton { transition: opacity 0.3s ease; }
+  </style>
+
+  <!-- JSON-LD AVANZADO PARA SEO SEMÁNTICO -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://catalogo.suplementoshc.com/#organization",
+        "name": "HC Fitness Suplementos",
+        "url": "https://catalogo.suplementoshc.com/",
+        "description": "Catálogo oficial de suplementos deportivos HC Fitness en Colombia.",
+        "address": {
+          "@type": "PostalAddress",
+          "addressCountry": "CO",
+          "addressRegion": "Magdalena",
+          "addressLocality": "Santa Marta"
+        }
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://catalogo.suplementoshc.com/#website",
+        "url": "https://catalogo.suplementoshc.com/",
+        "name": "Catálogo HC Fitness",
+        "publisher": {
+          "@id": "https://catalogo.suplementoshc.com/#organization"
+        }
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://catalogo.suplementoshc.com/#webpage",
+        "url": "https://catalogo.suplementoshc.com/",
+        "name": "Catálogo de Suplementos Deportivos | HC Fitness",
+        "isPartOf": {
+          "@id": "https://catalogo.suplementoshc.com/#website"
+        },
+        "about": {
+          "@id": "https://catalogo.suplementoshc.com/#organization"
+        },
+        "description": "Explora suplementos deportivos por objetivo, nivel y momento de uso en el catálogo oficial de HC Fitness."
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "¿Los suplementos de HC Fitness son 100% originales?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Absolutamente. Todos nuestros suplementos provienen directamente de distribuidores oficiales y cuentan con su respectivo registro INVIMA y sellos de autenticidad."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Hacen envíos a toda Colombia?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Sí, realizamos despachos 100% seguros a nivel nacional con tiempos de entrega rápidos para que no interrumpas tu proceso."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Tienen membresía con precios especiales?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Sí. Contamos con la Membresía Elite con precios especiales. Usa el botón 'Membresía Elite' en los controles del catálogo e ingresa tu código de acceso para desbloquear tus beneficios."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+
+<body class="min-h-screen flex flex-col">
+  <!-- OVERLAY DE CARGA CON CRONÓMETRO -->
+  <div id="loadingOverlay" class="hidden fixed inset-0 z-50 flex flex-col items-center justify-center bg-white/90 dark:bg-black/90 transition-opacity transition-colors duration-300">
+    <div class="flex flex-col items-center gap-4">
+      <div class="w-12 h-12 rounded-full border-4 border-gray-100 dark:border-white/10 border-t-hc-neon animate-spin"></div>
+      <div id="loadingTimer" class="text-3xl font-mono font-black text-gray-800 dark:text-hc-neon transition-colors">0.0s</div>
+      <div class="text-center space-y-1 px-4 max-w-sm">
+        <p class="text-sm font-bold text-gray-900 dark:text-gray-100">HC Fitness</p>
+        <p id="loadingMessage" class="text-xs text-gray-500 dark:text-gray-400 min-h-[40px] flex items-center justify-center transition-opacity duration-300">Conectando...</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- APP ROOT -->
+  <div id="appRoot" class="max-w-6xl mx-auto px-4 pb-32 pt-6 space-y-8">
+    
+    <section class="max-w-4xl mx-auto text-center space-y-5">
+      <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-hc-neon/10 border border-hc-neon/30 text-hc-purple text-[11px] font-black uppercase tracking-wider">
+        <span>📦</span>
+        <span>Catálogo oficial HC Fitness</span>
+      </div>
+
+      <h2 class="text-3xl sm:text-5xl font-black text-gray-900 dark:text-white tracking-tight leading-[1.05]">
+        Encuentra el suplemento ideal para tu objetivo
+      </h2>
+
+      <p class="text-sm sm:text-lg font-medium text-gray-600 dark:text-gray-400 leading-relaxed max-w-3xl mx-auto">
+        Filtra por volumen, definición, salud y rendimiento. Descubre proteínas, creatinas, aminoácidos, quemadores y combos recomendados según tu nivel y momento de uso.
+      </p>
+
+      <div class="flex flex-wrap justify-center gap-2 pt-1">
+        <span class="px-3 py-1.5 rounded-full bg-gray-100 dark:bg-white/5 text-xs font-bold text-gray-700 dark:text-gray-200 border border-gray-200 dark:border-white/10">Proteínas</span>
+        <span class="px-3 py-1.5 rounded-full bg-gray-100 dark:bg-white/5 text-xs font-bold text-gray-700 dark:text-gray-200 border border-gray-200 dark:border-white/10">Creatinas</span>
+        <span class="px-3 py-1.5 rounded-full bg-gray-100 dark:bg-white/5 text-xs font-bold text-gray-700 dark:text-gray-200 border border-gray-200 dark:border-white/10">Quemadores</span>
+        <span class="px-3 py-1.5 rounded-full bg-gray-100 dark:bg-white/5 text-xs font-bold text-gray-700 dark:text-gray-200 border border-gray-200 dark:border-white/10">Combos</span>
+        <span class="px-3 py-1.5 rounded-full bg-gray-100 dark:bg-white/5 text-xs font-bold text-gray-700 dark:text-gray-200 border border-gray-200 dark:border-white/10">Membresía Elite</span>
+      </div>
+    </section>
+
+    <!-- HEADER -->
+    <header class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-b border-gray-100 dark:border-white/10 pb-6 transition-colors">
+      <div class="flex items-center gap-4">
+        <div id="logoContainer" class="w-14 h-14 rounded-2xl bg-gray-50 dark:bg-hc-neon/10 flex items-center justify-center overflow-hidden border border-gray-200 dark:border-hc-neon/40 shadow-sm transition-colors">
+          <span class="text-hc-dark dark:text-hc-neon font-extrabold text-xl">HC</span>
+        </div>
+        <div>
+          <h1 id="nombreNegocio" class="text-2xl sm:text-3xl font-extrabold tracking-tight text-gray-900 dark:text-white transition-colors">Catálogo de Suplementos HC Fitness</h1>
+          <p id="subtituloHeader" class="text-xs sm:text-sm text-gray-600 dark:text-gray-400 font-semibold transition-colors">Explora productos por objetivo, nivel y momento de uso</p>
+        </div>
+      </div>
+      <div class="flex flex-wrap items-center gap-3 text-xs sm:text-sm">
+        <div class="relative group">
+          <button id="themeToggleBtn" title="Cambiar modo oscuro / claro" class="w-10 h-10 rounded-full flex items-center justify-center bg-gray-100 dark:bg-white/10 border border-gray-200 dark:border-white/10 text-gray-600 dark:text-yellow-300 hover:bg-gray-200 dark:hover:bg-white/20 transition-all shadow-sm active:scale-95">
+            <span class="dark:hidden text-lg">🌙</span>
+            <span class="hidden dark:inline text-lg">☀️</span>
+          </button>
+          <div class="pointer-events-none absolute left-0 top-full mt-2 sm:left-1/2 sm:-translate-x-1/2 max-w-[220px] sm:max-w-none whitespace-normal sm:whitespace-nowrap rounded-lg bg-gray-900 dark:bg-white px-3 py-1.5 text-[11px] font-bold text-white dark:text-black opacity-0 group-hover:opacity-100 transition-opacity shadow-lg z-20">
+            Cambiar modo oscuro / claro
+          </div>
+        </div>
+        <span class="px-4 py-2 rounded-full bg-gray-50 dark:bg-white/10 text-gray-700 dark:text-gray-100 border border-gray-200 dark:border-white/10 font-semibold shadow-sm transition-colors">✅ Catálogo Oficial HC Fitness</span>
+        <span id="badgeMayorista" class="hidden px-4 py-2 rounded-full bg-hc-purple text-white border border-hc-purple font-bold shadow-sm transition-colors animate-pop">👑 Membresía Elite</span>
+        <button id="btnSalirMayorista" class="hidden px-4 py-2 rounded-full bg-red-500 hover:bg-red-600 text-white font-bold shadow-sm transition-colors animate-pop active:scale-95">Salir de Elite</button>
+      </div>
+    </header>
+
+    <!-- GATILLOS MENTALES: TRUST BADGES (CRO) -->
+    <section class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+      <div class="flex items-center justify-center gap-3 p-4 rounded-2xl bg-gray-50 dark:bg-white/5 border border-gray-100 dark:border-white/5">
+        <span class="text-2xl">🛡️</span>
+        <div>
+          <h3 class="text-xs font-black text-gray-900 dark:text-white uppercase tracking-tight">100% Originales</h3>
+          <p class="text-[10px] text-gray-500 dark:text-gray-400 font-medium">Selección de marcas reconocidas y verificadas</p>
+        </div>
+      </div>
+      <div class="flex items-center justify-center gap-3 p-4 rounded-2xl bg-gray-50 dark:bg-white/5 border border-gray-100 dark:border-white/5">
+        <span class="text-2xl">🚚</span>
+        <div>
+          <h3 class="text-xs font-black text-gray-900 dark:text-white uppercase tracking-tight">Envíos Nacionales</h3>
+          <p class="text-[10px] text-gray-500 dark:text-gray-400 font-medium">Cobertura nacional con despacho confiable</p>
+        </div>
+      </div>
+      <div class="flex items-center justify-center gap-3 p-4 rounded-2xl bg-gray-50 dark:bg-white/5 border border-gray-100 dark:border-white/5">
+        <span class="text-2xl">💡</span>
+        <div>
+          <h3 class="text-xs font-black text-gray-900 dark:text-white uppercase tracking-tight">Asesoría Real</h3>
+          <p class="text-[10px] text-gray-500 dark:text-gray-400 font-medium">Te guiamos según tu objetivo real</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- HERO -->
+    <section id="heroSection" class="space-y-3 hidden">
+      <div class="flex items-center justify-between gap-2">
+        <h2 class="text-lg font-bold text-gray-900 dark:text-white transition-colors">Ofertas Destacadas</h2>
+        <div class="text-xs font-medium text-gray-400" id="heroCounter"></div>
+      </div>
+      <div id="heroCarousel" class="relative w-full overflow-hidden rounded-2xl border border-gray-200 dark:border-white/10 bg-gray-100 dark:bg-black/40 min-h-[220px] sm:min-h-[260px] flex items-center justify-center shadow-sm transition-colors"></div>
+    </section>
+
+    <!-- PLAYLIST / VIDEO -->
+    <section id="playlistSection" class="space-y-3 bg-gray-50 dark:bg-transparent p-4 dark:p-0 rounded-2xl border border-gray-100 dark:border-transparent transition-colors hidden">
+      <div class="flex items-center justify-between">
+        <h2 class="text-lg font-bold text-gray-900 dark:text-white transition-colors">Aprende de los Expertos</h2>
+        <span class="text-xs font-medium text-gray-500 dark:text-gray-400" id="playlistInfo"></span>
+      </div>
+      <div id="playlistContainer" class="w-full aspect-video rounded-xl overflow-hidden border border-gray-200 dark:border-white/10 bg-white dark:bg-black/60 shadow-sm flex items-center justify-center transition-colors"></div>
+    </section>
+
+    <!-- 🔥 NUEVO MOTOR DE DECISIÓN (CRO + PAS FRAMEWORK) 🔥 -->
+    <section id="funnelSection" class="space-y-8 py-6 border-b border-gray-100 dark:border-white/10 transition-colors">
+      
+      <!-- PASO 1: RUTA DE COMPRA -->
+      <div class="space-y-4">
+        <div class="text-center sm:text-left space-y-2">
+          <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-hc-neon/10 dark:bg-hc-neon/10 border border-hc-neon/30 text-hc-purple dark:text-hc-neon text-[11px] font-black uppercase tracking-wider">
+            <span>🎯</span>
+            <span>Filtra con intención</span>
+          </div>
+          <!-- Copywriter Touch: Agitando el dolor y ofreciendo la solución (Framework PAS) -->
+          <h2 class="text-2xl sm:text-3xl font-black text-gray-900 dark:text-white uppercase tracking-tight">
+            Explora el catálogo según tu objetivo
+          </h2>
+          <p class="text-sm sm:text-base font-semibold text-gray-600 dark:text-gray-400 max-w-2xl">
+            Filtra el catálogo por meta principal, nivel de experiencia y momento de uso para descubrir suplementos más alineados con tus necesidades.
+          </p>
+        </div>
+        
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 mt-6">
+          <!-- VOLUMEN -->
+          <button data-val="VOLUMEN" class="funnel-btn group relative overflow-hidden rounded-2xl border-2 border-gray-200 dark:border-white/10 bg-white dark:bg-black/40 p-5 text-left hover:border-hc-neon transition-all duration-300 transform hover:-translate-y-1 active:scale-95">
+            <span class="text-4xl mb-3 block transform group-hover:scale-110 transition-transform">💪</span>
+            <h3 class="font-black text-lg text-gray-900 dark:text-white leading-tight">Construir Masa</h3>
+            <p class="text-xs font-medium text-gray-500 dark:text-gray-400 mt-1">Acelera la hipertrofia y gana fuerza real</p>
+            <div class="absolute top-4 right-4 w-6 h-6 rounded-full border-2 border-gray-200 dark:border-gray-600 group-[.active]:border-hc-neon group-[.active]:bg-hc-neon flex items-center justify-center transition-colors"><span class="text-black text-xs font-bold hidden group-[.active]:block">✓</span></div>
+          </button>
+          
+          <!-- DEFINICIÓN -->
+          <button data-val="DEFINICION" class="funnel-btn group relative overflow-hidden rounded-2xl border-2 border-gray-200 dark:border-white/10 bg-white dark:bg-black/40 p-5 text-left hover:border-hc-neon transition-all duration-300 transform hover:-translate-y-1 active:scale-95">
+            <span class="text-4xl mb-3 block transform group-hover:scale-110 transition-transform">🔥</span>
+            <h3 class="font-black text-lg text-gray-900 dark:text-white leading-tight">Quemar Grasa</h3>
+            <p class="text-xs font-medium text-gray-500 dark:text-gray-400 mt-1">Elimina tejido adiposo protegiendo tu músculo</p>
+            <div class="absolute top-4 right-4 w-6 h-6 rounded-full border-2 border-gray-200 dark:border-gray-600 group-[.active]:border-hc-neon group-[.active]:bg-hc-neon flex items-center justify-center transition-colors"><span class="text-black text-xs font-bold hidden group-[.active]:block">✓</span></div>
+          </button>
+          
+          <!-- SALUD -->
+          <button data-val="SALUD" class="funnel-btn group relative overflow-hidden rounded-2xl border-2 border-gray-200 dark:border-white/10 bg-white dark:bg-black/40 p-5 text-left hover:border-hc-neon transition-all duration-300 transform hover:-translate-y-1 active:scale-95">
+            <span class="text-4xl mb-3 block transform group-hover:scale-110 transition-transform">❤️</span>
+            <h3 class="font-black text-lg text-gray-900 dark:text-white leading-tight">Salud y Rendimiento</h3>
+            <p class="text-xs font-medium text-gray-500 dark:text-gray-400 mt-1">Optimiza tu energía, recuperación y bienestar vital</p>
+            <div class="absolute top-4 right-4 w-6 h-6 rounded-full border-2 border-gray-200 dark:border-gray-600 group-[.active]:border-hc-neon group-[.active]:bg-hc-neon flex items-center justify-center transition-colors"><span class="text-black text-xs font-bold hidden group-[.active]:block">✓</span></div>
+          </button>
+        </div>
+      </div>
+
+      <!-- PASOS 2 y 3: AUTO-FILTROS DE DECISIÓN -->
+      <div class="bg-gray-50 dark:bg-white/5 rounded-2xl p-5 border border-gray-100 dark:border-white/5 shadow-inner flex flex-col md:flex-row gap-6 justify-between">
+        
+        <div class="flex-1 space-y-3">
+          <label class="text-xs font-extrabold text-gray-400 uppercase tracking-widest block flex items-center gap-2"><span>1.</span> Tu nivel actual</label>
+          <div class="flex flex-wrap gap-2">
+            <button data-val="PRINCIPIANTE" class="pill-nivel pill-btn px-4 py-2 rounded-full bg-white dark:bg-black/40 border border-gray-200 dark:border-white/10 text-gray-700 dark:text-gray-200 text-xs font-bold hover:border-hc-purple hover:text-hc-purple dark:hover:border-hc-neon dark:hover:text-hc-neon transition shadow-sm active:scale-95">Nuevo en esto</button>
+            <button data-val="INTERMEDIO" class="pill-nivel pill-btn px-4 py-2 rounded-full bg-white dark:bg-black/40 border border-gray-200 dark:border-white/10 text-gray-700 dark:text-gray-200 text-xs font-bold hover:border-hc-purple hover:text-hc-purple dark:hover:border-hc-neon dark:hover:text-hc-neon transition shadow-sm active:scale-95">Entreno regular</button>
+            <button data-val="AVANZADO" class="pill-nivel pill-btn px-4 py-2 rounded-full bg-white dark:bg-black/40 border border-gray-200 dark:border-white/10 text-gray-700 dark:text-gray-200 text-xs font-bold hover:border-hc-purple hover:text-hc-purple dark:hover:border-hc-neon dark:hover:text-hc-neon transition shadow-sm active:scale-95">Atleta Avanzado</button>
+          </div>
+        </div>
+
+        <div class="w-px bg-gray-200 dark:bg-white/10 hidden md:block"></div>
+
+        <div class="flex-1 space-y-3">
+          <label class="text-xs font-extrabold text-gray-400 uppercase tracking-widest block flex items-center gap-2"><span>2.</span> Momento de uso</label>
+          <div class="flex flex-wrap gap-2">
+            <button data-val="ANTES DE ENTRENAR" class="pill-uso pill-btn px-4 py-2 rounded-full bg-white dark:bg-black/40 border border-gray-200 dark:border-white/10 text-gray-700 dark:text-gray-200 text-xs font-bold hover:border-hc-purple hover:text-hc-purple dark:hover:border-hc-neon dark:hover:text-hc-neon transition shadow-sm active:scale-95">⚡ Pre-Entreno</button>
+            <button data-val="DESPUES DE ENTRENAR" class="pill-uso pill-btn px-4 py-2 rounded-full bg-white dark:bg-black/40 border border-gray-200 dark:border-white/10 text-gray-700 dark:text-gray-200 text-xs font-bold hover:border-hc-purple hover:text-hc-purple dark:hover:border-hc-neon dark:hover:text-hc-neon transition shadow-sm active:scale-95">💪 Post-Entreno</button>
+            <button data-val="USO DIARIO" class="pill-uso pill-btn px-4 py-2 rounded-full bg-white dark:bg-black/40 border border-gray-200 dark:border-white/10 text-gray-700 dark:text-gray-200 text-xs font-bold hover:border-hc-purple hover:text-hc-purple dark:hover:border-hc-neon dark:hover:text-hc-neon transition shadow-sm active:scale-95">📅 Mantenimiento</button>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- FILTROS SECUNDARIOS Y BUSCADOR -->
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-2">
+        <div class="flex flex-wrap gap-2 w-full sm:w-auto">
+          <button data-val="OFERTAS" class="tag-filtro tag-btn text-xs font-bold bg-red-100 dark:bg-red-500/20 text-red-700 dark:text-red-400 px-3 py-1.5 rounded-lg border border-red-200 dark:border-red-500/30 active:scale-95">🔥 Hot Sale</button>
+          <button data-val="RECOMENDADOS" class="tag-filtro tag-btn text-xs font-bold bg-amber-100 dark:bg-amber-500/20 text-amber-700 dark:text-amber-400 px-3 py-1.5 rounded-lg border border-amber-200 dark:border-amber-500/30 active:scale-95">⭐ Bestsellers</button>
+          <button data-val="URGENCIA" class="tag-filtro tag-btn text-xs font-bold bg-orange-100 dark:bg-orange-500/20 text-orange-700 dark:text-orange-400 px-3 py-1.5 rounded-lg border border-orange-200 dark:border-orange-500/30 active:scale-95">⚠️ Quedan Pocos</button>
+          <button data-val="COMBOS" class="tag-filtro tag-btn text-xs font-bold bg-purple-100 dark:bg-purple-500/20 text-purple-700 dark:text-purple-400 px-3 py-1.5 rounded-lg border border-purple-200 dark:border-purple-500/30 active:scale-95">📦 Combos VIP</button>
+        </div>
+
+        <div class="relative w-full sm:w-64 shrink-0">
+          <input id="inputBusqueda" type="text" placeholder="Buscar proteínas, creatinas, marcas o ingredientes..." class="w-full bg-white dark:bg-black/60 border border-gray-200 dark:border-white/10 rounded-2xl pl-10 pr-4 py-3 text-sm text-gray-900 dark:text-gray-100 placeholder:text-gray-400 outline-none focus:border-hc-purple dark:focus:border-hc-neon focus:ring-2 focus:ring-hc-purple/10 dark:focus:ring-hc-neon/10 transition-all shadow-sm" />
+          <span class="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 text-sm">🔍</span>
+        </div>
+      </div>
+      <p id="textoResultados" class="text-xs sm:text-sm font-black text-hc-purple dark:text-hc-neon mt-2 text-center sm:text-left tracking-wide"></p>
+    </section>
+
+    <!-- CONTROLES SECUNDARIOS -->
+    <section id="controlsSection" class="space-y-2">
+      <div class="flex flex-wrap gap-2 justify-between items-center">
+        <div class="flex flex-wrap gap-2">
+          <button id="btnRefrescar" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white dark:bg-hc-neon border border-gray-200 dark:border-black/10 text-gray-700 dark:text-black text-xs sm:text-sm font-semibold hover:bg-gray-50 dark:hover:bg-lime-300 transition shadow-sm active:scale-95">🔄 Actualizar Catálogo</button>
+          <button id="btnLimpiarFiltros" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white dark:bg-hc-neon border border-gray-200 dark:border-black/10 text-gray-700 dark:text-black text-xs sm:text-sm font-semibold hover:bg-gray-50 dark:hover:bg-lime-300 transition shadow-sm active:scale-95">Resetear Filtros</button>
+        </div>
+        <div>
+          <button id="btnAbrirMayorista" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gray-900 text-white dark:bg-white dark:text-black text-xs sm:text-sm font-semibold hover:bg-gray-800 dark:hover:bg-gray-200 transition shadow-sm border border-transparent dark:border-white/10 active:scale-95" title="Ver precios especiales de la Membresía Elite">
+            <span>👑</span>
+            <span class="hidden sm:inline">Membresía Elite</span>
+            <span class="sm:hidden">Elite</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PANEL MAYORISTA (GANANCIA) -->
+    <section id="panelMayorista" class="hidden animate-fadeIn">
+      <div class="rounded-2xl bg-[#0F172A]/95 backdrop-blur border border-white/10 shadow-[0_10px_30px_rgba(0,0,0,0.3)] px-3 py-2.5 sm:px-4 sm:py-3">
+        <div class="grid grid-cols-3 gap-2 sm:gap-4 items-stretch">
+          <div class="rounded-xl bg-white/5 border border-white/5 px-2.5 py-2 text-center min-h-[54px] flex flex-col justify-center">
+            <span class="text-[9px] sm:text-[10px] font-bold text-gray-400 uppercase tracking-wide leading-tight">Tu Costo</span>
+            <span id="mCosto" class="text-sm sm:text-base font-black text-white mt-0.5 leading-none">$0</span>
+          </div>
+          <div class="rounded-xl bg-white/5 border border-white/5 px-2.5 py-2 text-center min-h-[54px] flex flex-col justify-center">
+            <span class="text-[9px] sm:text-[10px] font-bold text-gray-400 uppercase tracking-wide leading-tight">PVP Sugerido</span>
+            <span id="mPublico" class="text-sm sm:text-base font-black text-white mt-0.5 leading-none">$0</span>
+          </div>
+          <div class="rounded-xl bg-emerald-500 border border-emerald-400/40 px-2.5 py-2 text-center min-h-[54px] flex flex-col justify-center shadow-md">
+            <span class="text-[9px] sm:text-[10px] font-black text-emerald-50 uppercase tracking-wide leading-tight">Ganancia Neta</span>
+            <span id="mGanancia" class="text-sm sm:text-base font-black text-white mt-0.5 leading-none">$0</span>
+          </div>
+        </div>
+        <p class="sm:hidden text-center text-[10px] font-bold text-hc-neon mt-2 opacity-80">Nota: La 'K' significa Mil (Ej: 23K = $23.000)</p>
+      </div>
+    </section>
+
+    <!-- SUPLEMENTOS -->
+    <section id="sectionSuplementos" class="space-y-4">
+      <div class="flex items-start sm:items-center justify-between gap-2 border-b border-gray-100 dark:border-transparent pb-2 transition-colors flex-col sm:flex-row">
+        <div>
+          <h2 class="text-xl sm:text-2xl font-black text-gray-900 dark:text-white transition-colors tracking-tight">Catálogo de Suplementos</h2>
+          <p class="text-xs sm:text-sm text-gray-500 dark:text-gray-400 font-medium mt-1 sm:mt-0">Productos filtrados según tu objetivo, nivel y momento de uso.</p>
+        </div>
+        <span id="contadorSuplementos" class="text-xs font-medium text-gray-500 dark:text-gray-400 shrink-0"></span>
+      </div>
+      <div id="gridSuplementos" class="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-6 xl:gap-7"></div>
+    </section>
+
+    <!-- COMBOS -->
+    <section id="sectionCombos" class="space-y-4 hidden">
+      <div class="flex items-start sm:items-center justify-between gap-2 border-b border-gray-100 dark:border-transparent pb-2 transition-colors flex-col sm:flex-row">
+        <div>
+          <h2 class="text-xl sm:text-2xl font-black text-gray-900 dark:text-white transition-colors tracking-tight">Combos y Stacks Recomendados</h2>
+          <p class="text-xs sm:text-sm text-gray-500 dark:text-gray-400 font-medium mt-1 sm:mt-0">Protocolos listos para quienes quieren avanzar más rápido.</p>
+        </div>
+        <span id="contadorCombos" class="text-xs font-medium text-gray-500 dark:text-gray-400 shrink-0"></span>
+      </div>
+      <div id="gridCombos" class="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-6 xl:gap-7"></div>
+    </section>
+    
+    <!-- NUEVA SECCIÓN DE PREGUNTAS FRECUENTES (FAQ - CRO Y SEO) -->
+    <section id="faqSection" class="mt-12 py-8 border-t border-gray-200 dark:border-white/10">
+      <div class="max-w-3xl mx-auto space-y-6">
+        <div class="text-center">
+          <h2 class="text-2xl font-black text-gray-900 dark:text-white uppercase tracking-tight">Preguntas Frecuentes Antes de Comprar</h2>
+          <p class="text-sm text-gray-500 dark:text-gray-400 mt-1">Transparencia total para que inviertas en ti con confianza.</p>
+        </div>
+        
+        <div class="space-y-3">
+          <details class="group bg-white dark:bg-black/40 border border-gray-200 dark:border-white/10 rounded-2xl overflow-hidden [&_summary::-webkit-details-marker]:hidden">
+            <summary class="flex items-center justify-between p-5 text-gray-900 dark:text-white font-bold cursor-pointer transition-colors hover:bg-gray-50 dark:hover:bg-white/5">
+              <h3 class="text-sm sm:text-base">¿Los suplementos de HC Fitness son 100% originales?</h3>
+              <span class="transition group-open:rotate-180">
+                <svg fill="none" height="24" shape-rendering="geometricPrecision" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 24 24" width="24"><path d="M6 9l6 6 6-6"></path></svg>
+              </span>
+            </summary>
+            <div class="p-5 pt-0 text-sm text-gray-600 dark:text-gray-400 leading-relaxed border-t border-gray-100 dark:border-white/5">
+              Absolutamente. Todos nuestros suplementos provienen directamente de distribuidores oficiales y cuentan con su respectivo registro INVIMA y sellos de autenticidad.
+            </div>
+          </details>
+
+          <details class="group bg-white dark:bg-black/40 border border-gray-200 dark:border-white/10 rounded-2xl overflow-hidden [&_summary::-webkit-details-marker]:hidden">
+            <summary class="flex items-center justify-between p-5 text-gray-900 dark:text-white font-bold cursor-pointer transition-colors hover:bg-gray-50 dark:hover:bg-white/5">
+              <h3 class="text-sm sm:text-base">¿Hacen envíos a toda Colombia?</h3>
+              <span class="transition group-open:rotate-180">
+                <svg fill="none" height="24" shape-rendering="geometricPrecision" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 24 24" width="24"><path d="M6 9l6 6 6-6"></path></svg>
+              </span>
+            </summary>
+            <div class="p-5 pt-0 text-sm text-gray-600 dark:text-gray-400 leading-relaxed border-t border-gray-100 dark:border-white/5">
+              Sí, realizamos despachos 100% seguros a nivel nacional con tiempos de entrega rápidos para que no interrumpas tu proceso.
+            </div>
+          </details>
+
+          <details class="group bg-white dark:bg-black/40 border border-gray-200 dark:border-white/10 rounded-2xl overflow-hidden [&_summary::-webkit-details-marker]:hidden">
+            <summary class="flex items-center justify-between p-5 text-gray-900 dark:text-white font-bold cursor-pointer transition-colors hover:bg-gray-50 dark:hover:bg-white/5">
+              <h3 class="text-sm sm:text-base">¿Tienen membresía con precios especiales?</h3>
+              <span class="transition group-open:rotate-180">
+                <svg fill="none" height="24" shape-rendering="geometricPrecision" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 24 24" width="24"><path d="M6 9l6 6 6-6"></path></svg>
+              </span>
+            </summary>
+            <div class="p-5 pt-0 text-sm text-gray-600 dark:text-gray-400 leading-relaxed border-t border-gray-100 dark:border-white/5">
+              Sí. Contamos con la Membresía Elite con precios especiales. Usa el botón 'Membresía Elite' en los controles del catálogo e ingresa tu código de acceso para desbloquear tus beneficios.
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- CALLOUT WHATSAPP -->
+    <section id="whatsappCallout" class="mt-8 hidden">
+      <div class="rounded-2xl border border-gray-200 dark:border-hc-neon/60 bg-gray-900 dark:bg-emerald-500/20 px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-lg transition-colors">
+        <div class="text-center sm:text-left">
+          <h3 class="text-base font-black text-white dark:text-hc-neon mb-1">📢 Entra al canal VIP de HC Fitness</h3>
+          <p class="text-sm text-gray-400 dark:text-gray-100">Recibe alertas de restock, promociones flash y novedades del catálogo directo en WhatsApp.</p>
+        </div>
+        <button id="btnWhatsappCallout" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-hc-neon text-hc-dark font-bold text-sm shadow hover:bg-hc-neonhover transition transform hover:-translate-y-0.5 active:scale-95">💬 Unirme al canal VIP</button>
+      </div>
+    </section>
+
+    <!-- FOOTER ADAPTADO HC FITNESS -->
+    <footer class="pt-12 border-t border-gray-200 dark:border-white/5 mt-10 pb-28 sm:pb-16 transition-colors">
+      <div class="flex flex-col md:flex-row gap-10 justify-between">
+        
+        <!-- MARCA -->
+        <div class="max-w-xs space-y-3 text-center md:text-left mx-auto md:mx-0">
+          <h2 id="footerBrandName" class="text-xl font-black text-gray-900 dark:text-white tracking-tight uppercase">HC FITNESS</h2>
+          <p class="text-sm font-medium text-gray-500 dark:text-gray-400 leading-relaxed">
+            Catálogo oficial de suplementos deportivos en Colombia. Explora proteínas, creatinas, aminoácidos, quemadores y más con guía comercial y asesoría real.
+          </p>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-10 justify-around md:justify-end md:gap-16 text-center sm:text-left">
+          <!-- LINKS / POLÍTICAS -->
+          <div class="space-y-4">
+            <h3 class="text-[11px] font-black text-gray-400 dark:text-gray-500 uppercase tracking-widest">Información Legal</h3>
+            <div id="footerLinks" class="flex flex-col gap-2.5 text-sm font-bold text-gray-600 dark:text-gray-300">
+              <!-- JS Inyecta políticas aquí -->
+            </div>
+          </div>
+
+          <!-- CONTACTO -->
+          <div class="space-y-4">
+            <h3 class="text-[11px] font-black text-gray-400 dark:text-gray-500 uppercase tracking-widest">Contacto Directo</h3>
+            <div class="flex flex-col gap-2.5 text-sm font-bold text-gray-600 dark:text-gray-300 items-center sm:items-start">
+              <span id="footerCity" class="flex items-center gap-2 hidden">📍 <span class="txt"></span></span>
+              <span id="footerAddress" class="flex items-center gap-2 hidden">🏠 <span class="txt"></span></span>
+              <span id="footerEmail" class="flex items-center gap-2 hidden">📩 <span class="txt"></span></span>
+              <span id="footerPhone" class="flex items-center gap-2 hidden">📲 <span class="txt"></span></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- COPYRIGHT & REDES -->
+      <div class="mt-12 pt-6 border-t border-gray-100 dark:border-white/5 flex flex-col-reverse sm:flex-row items-center justify-between gap-6">
+        <div id="footerCopyright" class="text-xs font-medium text-gray-400 dark:text-gray-500 text-center sm:text-left">
+          © <span id="yearSpan"></span> 
+          <a href="https://suplementoshc.com" target="_blank" rel="noopener noreferrer" class="hover:text-hc-purple dark:hover:text-hc-neon underline-offset-2 hover:underline font-semibold">
+            SuplementosHC
+          </a>. 
+          Todos los derechos reservados. · 
+          Desarrollado por 
+          <a href="https://ganaclientes.co" target="_blank" rel="noopener noreferrer" class="hover:text-hc-purple dark:hover:text-hc-neon underline-offset-2 hover:underline font-semibold">
+            GanaClientes
+          </a>
+        </div>
+        <div id="redesContainer" class="flex flex-wrap justify-center gap-2 text-xs"></div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- BOTÓN FLOTANTE WHATSAPP -->
+  <a id="floatingWhatsAppButton" href="#" target="_blank" rel="noopener noreferrer" class="fixed bottom-24 sm:bottom-20 right-4 z-40 flex items-center justify-center w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-[#25D366] text-white shadow-floating hover:scale-110 transition-all duration-300 hidden group">
+    <span class="absolute right-full mr-3 whitespace-nowrap bg-gray-900 dark:bg-white text-white dark:text-black text-xs font-bold px-3 py-1.5 rounded-xl opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none shadow-lg">¿Asesoría Personalizada?</span>
+    <svg class="w-6 h-6 sm:w-8 sm:h-8" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.305-.885-.653-1.482-1.46-1.656-1.758-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+  </a>
+
+  <!-- BOTÓN FLOTANTE CARRITO -->
+  <button id="floatingCartButton" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-40 flex items-center gap-3 px-6 py-3 rounded-full bg-hc-neon text-hc-dark shadow-floating border border-white/20 dark:border-black/20 text-sm font-bold transition-all duration-300 hover:scale-105 active:scale-95 group hidden">
+    <span class="bg-hc-dark text-hc-neon w-6 h-6 flex items-center justify-center rounded-full text-xs">🛒</span>
+    <span id="floatingCartLabel">Carrito (0) · $0</span>
+  </button>
+
+  <!-- PANEL CARRITO -->
+  <div id="cartPanelOverlay" class="fixed inset-0 bg-gray-900/40 dark:bg-black/60 backdrop-blur-sm z-50 hidden transition-opacity">
+    <div class="absolute right-0 top-0 h-full w-full max-w-md bg-white dark:bg-slate-950 border-l border-transparent dark:border-white/10 shadow-2xl flex flex-col transition-colors">
+      <header class="px-5 py-4 border-b border-gray-100 dark:border-white/10 flex items-center justify-between bg-white dark:bg-transparent">
+        <h3 class="font-bold text-gray-900 dark:text-white text-lg">Tu Resumen de Pedido</h3>
+        <button id="btnCerrarCarrito" class="px-3 py-1 rounded-full bg-gray-100 dark:bg-hc-neon text-gray-600 dark:text-black text-xs font-bold hover:bg-gray-200 dark:hover:bg-lime-300 transition active:scale-95">Cerrar</button>
+      </header>
+      <div id="cartItemsContainer" class="flex-1 overflow-y-auto p-5 space-y-3 scrollbar-thin bg-gray-50 dark:bg-transparent"></div>
+      <div class="border-t border-gray-200 dark:border-white/10 p-5 space-y-3 bg-white dark:bg-slate-950 shadow-[0_-4px_20px_rgba(0,0,0,0.05)]">
+        <div class="flex items-center justify-between text-base">
+          <span class="text-gray-600 dark:text-gray-400 font-medium">Inversión total</span>
+          <span id="cartTotalLabel" class="font-bold text-xl text-gray-900 dark:text-hc-neon">$0</span>
+        </div>
+        <div class="flex flex-wrap gap-2 text-xs">
+          <button id="btnVaciarCarrito" class="flex-1 px-4 py-3 rounded-xl border border-gray-200 dark:border-transparent dark:bg-hc-neon text-gray-600 dark:text-black font-bold hover:bg-gray-50 dark:hover:bg-lime-300 transition active:scale-95">Limpiar Pedido</button>
+          <button id="btnWhatsAppCarrito" class="flex-1 px-4 py-3 rounded-xl bg-hc-neon text-hc-dark font-bold hover:bg-hc-neonhover transition shadow-sm active:scale-95">Cerrar Pedido Seguro</button>
+        </div>
+        <button id="btnSeguirComprando" class="w-full mt-1 px-3 py-2 rounded-xl text-gray-500 dark:text-black dark:bg-hc-neon text-xs font-bold hover:text-gray-900 transition text-center active:scale-95">← Agregar más productos</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL DETALLE PRODUCTO -->
+  <div id="detalleProductoOverlay" class="fixed inset-0 bg-gray-900/60 dark:bg-black/80 backdrop-blur-sm z-50 hidden transition-opacity">
+    <div class="min-h-full flex items-end sm:items-center justify-center sm:p-4">
+      <div id="detalleModalInner" class="w-full sm:max-w-5xl bg-white dark:bg-slate-950 sm:rounded-2xl rounded-t-3xl border border-gray-100 dark:border-white/10 overflow-hidden sm:max-h-[90vh] h-[95vh] sm:h-auto flex flex-col shadow-2xl transition-transform transform translate-y-full duration-300">
+        
+        <header class="px-5 py-4 border-b border-gray-100 dark:border-white/10 flex items-center justify-between gap-3 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md sticky top-0 z-20">
+          <div class="flex items-center gap-2">
+            <span id="detalleProductoMarca" class="text-[10px] sm:text-xs font-black text-hc-purple dark:text-hc-neon uppercase tracking-widest bg-purple-50 dark:bg-white/5 px-3 py-1.5 rounded-lg border border-purple-100 dark:border-transparent"></span>
+            <span id="detalleProductoBadgeDestacado" class="hidden bg-yellow-400 text-black text-[10px] font-black px-2 py-1 rounded-md uppercase tracking-wider shadow-sm">🔥 Bestseller</span>
+          </div>
+          <button id="btnCerrarDetalleProducto" class="w-9 h-9 flex items-center justify-center rounded-full bg-gray-100 dark:bg-white/10 text-gray-600 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-white/20 transition flex-shrink-0 font-bold text-lg active:scale-95">✕</button>
+        </header>
+
+        <div class="flex-1 overflow-y-auto scrollbar-thin bg-gray-50 dark:bg-slate-950 pb-20 sm:pb-0">
+          <div class="flex flex-col md:flex-row h-full">
+            
+            <!-- COLUMNA IZQUIERDA: Imagen Fija -->
+            <div class="w-full md:w-2/5 p-6 md:border-r border-gray-100 dark:border-white/5 bg-white dark:bg-transparent relative">
+              <div class="sticky top-6 space-y-4">
+                <div id="detalleProductoEtiquetas" class="absolute top-6 left-6 flex flex-col gap-2 z-10 max-w-[80%]"></div>
+                <div class="aspect-square rounded-3xl overflow-hidden bg-gray-50 dark:bg-black/40 border border-gray-200 dark:border-white/10 flex items-center justify-center p-8 shadow-inner relative">
+                  <img id="detalleProductoImagen" src="" alt="Suplemento Deportivo Original" loading="lazy" decoding="async" class="w-full h-full object-contain drop-shadow-2xl" />
+                </div>
+              </div>
+            </div>
+
+            <!-- COLUMNA DERECHA: Guía y Embudo de Ventas -->
+            <div class="w-full md:w-3/5 p-6 sm:p-8 space-y-8 bg-white dark:bg-transparent">
+              
+              <!-- Título y Precio -->
+              <div class="space-y-4">
+                <h2 id="detalleProductoNombre" class="text-2xl sm:text-3xl font-black text-gray-900 dark:text-white leading-tight tracking-tight"></h2>
+                <div id="detalleProductoPrecioWrap" class="inline-block bg-gray-50 dark:bg-slate-900 rounded-2xl p-4 sm:p-5 border border-gray-100 dark:border-white/5 shadow-sm min-w-[220px]">
+                  <!-- Inyectado JS -->
+                </div>
+              </div>
+
+              <!-- GUÍA PASO A PASO -->
+              <div class="space-y-6">
+                <h3 class="text-sm font-black text-gray-900 dark:text-white uppercase tracking-widest border-b border-gray-100 dark:border-white/10 pb-3 flex items-center gap-2"><span>🎯</span> Por qué lo necesitas</h3>
+                
+                <!-- 1. Beneficio -->
+                <div class="flex gap-4 items-start">
+                  <div class="w-12 h-12 rounded-2xl bg-purple-100 dark:bg-hc-neon/20 flex items-center justify-center shrink-0 text-2xl shadow-sm">🚀</div>
+                  <div class="pt-1">
+                    <p class="text-[10px] font-extrabold text-gray-400 uppercase tracking-widest mb-1">Impacto directo</p>
+                    <p id="detalleProductoBeneficioTop" class="text-base sm:text-lg font-bold text-gray-900 dark:text-white leading-snug"></p>
+                  </div>
+                </div>
+
+                <!-- 2. Perfil -->
+                <div class="flex gap-4 items-start">
+                  <div class="w-12 h-12 rounded-2xl bg-blue-100 dark:bg-blue-500/20 flex items-center justify-center shrink-0 text-2xl shadow-sm">👤</div>
+                  <div class="flex-1 pt-1">
+                    <p class="text-[10px] font-extrabold text-gray-400 uppercase tracking-widest mb-1.5">Protocolo recomendado</p>
+                    <div class="flex flex-wrap gap-2">
+                      <span id="badgeTipoCliente" class="px-3 py-1.5 bg-white dark:bg-black/40 border border-gray-200 dark:border-white/10 text-gray-700 dark:text-gray-300 rounded-xl text-xs font-bold shadow-sm"><span class="txt"></span></span>
+                      <span id="badgeUso" class="px-3 py-1.5 bg-white dark:bg-black/40 border border-gray-200 dark:border-white/10 text-gray-700 dark:text-gray-300 rounded-xl text-xs font-bold shadow-sm flex items-center gap-1 text-blue-600 dark:text-blue-400">⏱️ <span class="txt"></span></span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- 3. Cómo Tomarlo -->
+                <div id="detalleProductoModoUsoWrap" class="flex gap-4 items-start hidden">
+                  <div class="w-12 h-12 rounded-2xl bg-emerald-100 dark:bg-emerald-500/20 flex items-center justify-center shrink-0 text-2xl shadow-sm">🥄</div>
+                  <div class="pt-1 w-full">
+                    <p class="text-[10px] font-extrabold text-gray-400 uppercase tracking-widest mb-1.5">Instrucciones Clínicas de Uso</p>
+                    <p id="detalleProductoModoUso" class="text-sm text-gray-700 dark:text-gray-300 whitespace-pre-line font-medium bg-gray-50 dark:bg-white/5 p-4 rounded-xl border border-gray-100 dark:border-white/5"></p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- DETALLES TÉCNICOS -->
+              <div class="space-y-6 pt-8 border-t border-gray-100 dark:border-white/10">
+                <div class="space-y-2">
+                  <h3 class="text-[11px] font-extrabold text-gray-400 uppercase tracking-widest flex items-center gap-2"><span>🔬</span> La Ciencia Detrás</h3>
+                  <p id="detalleProductoDescripcion" class="text-sm text-gray-700 dark:text-gray-400 whitespace-pre-line leading-relaxed"></p>
+                </div>
+
+                <div id="detalleProductoVariantesWrap" class="space-y-2 hidden">
+                  <h3 class="text-[11px] font-extrabold text-gray-400 uppercase tracking-widest">Asegura tu tamaño o sabor</h3>
+                  <div id="detalleProductoVariantesList" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
+                </div>
+
+                <div id="detalleProductoVideoWrap" class="space-y-2 hidden">
+                  <h3 class="text-[11px] font-extrabold text-gray-400 uppercase tracking-widest">Video Análisis</h3>
+                  <div class="aspect-video rounded-2xl overflow-hidden border border-gray-200 dark:border-white/10 bg-black shadow-sm">
+                    <iframe id="detalleProductoVideo" class="w-full h-full" src="" frameborder="0" allowfullscreen></iframe>
+                  </div>
+                </div>
+                
+                <div id="detalleProductoInfoNutricionalWrap" class="space-y-2 hidden">
+                  <h3 class="text-[11px] font-extrabold text-gray-400 uppercase tracking-widest">Información Nutricional</h3>
+                  <div class="rounded-2xl overflow-hidden border border-gray-200 dark:border-white/10 bg-white dark:bg-black/40 p-4">
+                    <img id="detalleProductoInfoNutricional" src="" alt="Tabla Nutricional Suplemento" loading="lazy" decoding="async" class="max-h-80 w-full object-contain" />
+                  </div>
+                </div>
+              </div>
+
+              <!-- CROSS-SELLING -->
+              <div id="detalleProductoCrossWrap" class="mt-8 pt-8 border-t-2 border-dashed border-gray-200 dark:border-white/10 hidden">
+                <div class="mb-5">
+                  <h3 class="text-sm font-black text-hc-purple dark:text-hc-neon uppercase tracking-tight flex items-center gap-2"><span>⚡</span> El Protocolo Definitivo</h3>
+                  <p class="text-xs text-gray-500 dark:text-gray-400 font-medium mt-1">Nuestros atletas de élite lo combinan con esto para resultados x2.</p>
+                </div>
+                <div id="detalleProductoCrossInner" class="flex flex-col gap-3"></div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+        
+        <!-- CTA PRINCIPAL FIJO -->
+        <div class="p-4 sm:p-5 border-t border-gray-100 dark:border-white/10 bg-white dark:bg-slate-900 z-30 shadow-[0_-10px_30px_rgba(0,0,0,0.08)]">
+          <button id="btnDetalleAgregarCarrito" class="w-full flex items-center justify-between px-6 py-4 sm:py-5 rounded-2xl bg-hc-neon text-hc-dark text-base sm:text-lg font-black hover:bg-hc-neonhover transition-all shadow-xl transform hover:-translate-y-1 active:scale-95">
+            <span class="flex items-center gap-2 sm:gap-3"><span class="text-xl sm:text-2xl">🛒</span> ASEGURAR MI PRODUCTO</span>
+            <span id="btnDetallePrecioLabel" class="text-base sm:text-lg font-extrabold opacity-90 border-l border-black/10 pl-4"></span>
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL DETALLE COMBO -->
+  <div id="detalleComboOverlay" class="fixed inset-0 bg-gray-900/60 dark:bg-black/80 backdrop-blur-sm z-50 hidden transition-opacity">
+    <div class="min-h-full flex items-center justify-center p-4">
+      <div class="w-full max-w-3xl bg-white dark:bg-slate-950 rounded-2xl border border-gray-100 dark:border-white/10 overflow-hidden max-h-[90vh] flex flex-col shadow-2xl transition-colors">
+        <header class="px-6 py-4 border-b border-gray-100 dark:border-white/10 flex items-center justify-between gap-3 bg-gradient-to-r from-hc-purple to-indigo-600 dark:bg-none dark:bg-slate-900/50">
+          <div class="flex-1 min-w-0">
+            <p id="detalleComboCategoria" class="text-[10px] text-purple-100 dark:text-purple-200 uppercase tracking-wide truncate mb-0.5 font-bold"></p>
+            <h2 id="detalleComboNombre" class="text-lg font-bold text-white truncate"></h2>
+          </div>
+          <button id="btnCerrarDetalleCombo" class="px-3 py-1.5 rounded-full bg-white/20 dark:bg-hc-neon text-white dark:text-black text-xs font-bold hover:bg-white/30 dark:hover:bg-lime-300 transition active:scale-95">Cerrar</button>
+        </header>
+
+        <div class="flex-1 overflow-y-auto scrollbar-thin p-6 space-y-6 bg-white dark:bg-slate-950">
+          <div id="detalleComboVideoWrap" class="space-y-2 hidden">
+            <h3 class="text-xs font-bold text-gray-500 dark:text-gray-300 uppercase">Video del protocolo</h3>
+            <div class="aspect-video rounded-xl overflow-hidden border border-gray-200 dark:border-white/10 bg-gray-100 dark:bg-black/60 shadow-sm">
+              <iframe id="detalleComboVideo" class="w-full h-full" src="" frameborder="0" allowfullscreen></iframe>
+            </div>
+          </div>
+
+          <div class="flex flex-col sm:flex-row gap-6 sm:items-start">
+            <div class="w-full sm:w-1/3 space-y-4">
+              <div class="aspect-[4/3] rounded-2xl overflow-hidden bg-purple-50 dark:bg-black/40 border border-purple-100 dark:border-white/10 flex items-center justify-center shadow-sm">
+                <img id="detalleComboImagen" src="" alt="Protocolo Deportivo HC" loading="lazy" decoding="async" class="w-full h-full object-cover" />
+              </div>
+              <div id="detalleComboPrecioWrap" class="bg-purple-50 dark:bg-transparent p-3 rounded-xl border border-purple-100 dark:border-transparent min-w-[220px]">
+                <p class="text-[10px] text-purple-700 dark:text-gray-400 font-bold uppercase mb-2">Inversión en Combo</p>
+                <div id="detalleComboPrecio" class="space-y-1"></div>
+              </div>
+            </div>
+
+            <div class="w-full sm:w-2/3 space-y-4">
+              <div>
+                <h3 class="text-xs font-bold text-gray-900 dark:text-gray-300 mb-1 uppercase tracking-wide">La Ciencia del Stack</h3>
+                <p id="detalleComboDescripcion" class="text-sm text-gray-700 dark:text-gray-300 whitespace-pre-line leading-relaxed"></p>
+              </div>
+              <div id="detalleComboIncluyeWrap" class="space-y-2 hidden p-4 bg-purple-50 dark:bg-transparent rounded-xl border border-purple-100 dark:border-transparent">
+                <h3 class="text-xs font-bold text-purple-700 dark:text-purple-400 uppercase tracking-wide">Arsenal Incluido</h3>
+                <p id="detalleComboIncluye" class="text-sm text-gray-700 dark:text-gray-300 font-medium whitespace-pre-line"></p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="p-4 border-t border-gray-100 dark:border-white/10 bg-white dark:bg-slate-950 z-20">
+          <button id="btnDetalleComboAgregarCarrito" class="w-full inline-flex items-center justify-center gap-2 px-6 py-4 rounded-xl bg-hc-purple dark:bg-hc-neon text-white dark:text-black text-base font-bold hover:bg-hc-purplehover dark:hover:bg-lime-300 transition shadow-lg transform hover:-translate-y-0.5 active:scale-95">
+            <span>⚡ ASEGURAR PROTOCOLO</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL VARIANTES (DEPRECATED: Oculto y sin uso) -->
+  <div id="modalVariantesOverlay" class="fixed inset-0 bg-gray-900/60 dark:bg-black/80 backdrop-blur-sm z-[55] hidden transition-opacity opacity-0 flex items-end sm:items-center justify-center sm:p-4">
+    <div class="w-full sm:max-w-md bg-white dark:bg-slate-950 rounded-t-3xl sm:rounded-2xl border border-gray-100 dark:border-white/10 overflow-hidden flex flex-col shadow-2xl transition-transform transform translate-y-full sm:translate-y-0 duration-300">
+      <header class="px-6 py-4 border-b border-gray-100 dark:border-white/10 flex items-center justify-between gap-3 bg-gray-50 dark:bg-slate-900/50">
+        <h3 class="font-bold text-gray-900 dark:text-white">Elige una opción</h3>
+        <button id="btnCerrarVariantes" class="w-8 h-8 flex items-center justify-center rounded-full bg-gray-200 dark:bg-white/10 text-gray-600 dark:text-gray-300 hover:bg-gray-300 dark:hover:bg-white/20 transition text-sm">✕</button>
+      </header>
+      <div class="p-6 space-y-4 overflow-y-auto max-h-[60vh] scrollbar-thin">
+        <div class="flex gap-4 items-center">
+          <img id="variantesImg" src="" loading="lazy" decoding="async" class="w-16 h-16 rounded-xl object-contain border border-gray-100 dark:border-white/10 bg-white dark:bg-white/5 p-1" />
+          <div>
+            <h4 id="variantesNombre" class="text-sm font-bold text-gray-900 dark:text-white leading-tight"></h4>
+            <p id="variantesPrecioBase" class="text-xs text-gray-500 dark:text-gray-400 mt-1"></p>
+          </div>
+        </div>
+        <div class="space-y-2">
+          <label class="text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wide">Sabores / Tamaños</label>
+          <div id="variantesLista" class="flex flex-col gap-2"></div>
+        </div>
+      </div>
+      <div class="p-4 border-t border-gray-100 dark:border-white/10 bg-white dark:bg-slate-950">
+        <button id="btnConfirmarVariante" disabled class="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-hc-neon text-hc-dark text-sm font-extrabold hover:bg-hc-neonhover transition shadow-lg disabled:opacity-50 disabled:cursor-not-allowed">
+          Selecciona una opción
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL LOGIN MAYORISTA -->
+  <div id="modalMayoristaOverlay" class="fixed inset-0 bg-gray-900/60 dark:bg-black/80 backdrop-blur-sm z-[60] hidden transition-opacity opacity-0 flex items-center justify-center p-4">
+    <div class="w-full max-w-sm bg-white dark:bg-slate-950 rounded-3xl border border-gray-100 dark:border-white/10 overflow-hidden shadow-2xl transition-transform transform scale-95 duration-300">
+      <header class="px-6 py-5 border-b border-gray-100 dark:border-white/10 flex items-center justify-between">
+        <h3 class="font-bold text-lg text-gray-900 dark:text-white">👑 Membresía Elite</h3>
+        <button id="btnCerrarMayorista" class="w-8 h-8 flex items-center justify-center rounded-full bg-gray-100 dark:bg-white/10 text-gray-600 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-white/20 transition active:scale-95">✕</button>
+      </header>
+      <div class="p-6 space-y-4">
+        <p class="text-sm text-gray-600 dark:text-gray-300 leading-relaxed">
+          Ingresa tu código para acceder a los beneficios de la
+          <span class="font-bold text-hc-purple dark:text-hc-neon">Membresía Elite</span> con precios especiales.
+          <br class="hidden sm:block" />
+          <span class="text-xs text-gray-500 dark:text-gray-400 font-medium">
+            Para compras desde este acceso, el carrito usará tu tarifa exclusiva.
+          </span>
+        </p>
+        <div>
+          <input id="inputClaveMayorista" type="password" placeholder="Código..." class="w-full bg-gray-50 dark:bg-black/60 border border-gray-300 dark:border-white/10 rounded-xl px-4 py-3 text-sm text-gray-900 dark:text-white focus:border-hc-purple focus:ring-1 focus:ring-hc-purple outline-none shadow-sm transition-colors text-center tracking-widest font-mono text-lg" />
+          
+          <div id="errorMayorista" class="text-xs mt-3 text-center hidden">
+            <p class="text-red-500 font-bold mb-1">Código incorrecto, intenta de nuevo.</p>
+            <p class="text-gray-600 dark:text-gray-400 font-medium mt-2">¿Aún no eres miembro Elite?</p>
+            <a href="https://suplementoshc.com/hc-fitness-elite" target="_blank" class="inline-block mt-1 px-4 py-2 bg-hc-purple/10 text-hc-purple dark:text-hc-neon dark:bg-hc-neon/10 rounded-lg font-bold transition hover:bg-hc-purple/20">Únete a la Membresía Elite aquí</a>
+          </div>
+        </div>
+        <button id="btnConfirmarMayorista" class="w-full py-3.5 rounded-xl bg-hc-purple text-white text-sm font-extrabold hover:bg-hc-purplehover transition shadow-lg active:scale-95">Desbloquear Beneficios Elite</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICACIÓN -->
+  <div id="toastNotificacion" class="fixed bottom-20 left-1/2 -translate-x-1/2 z-[60] hidden pointer-events-none"></div>
+
+  <!-- LÓGICA JS -->
+  <script>
+    // Establecer año automáticamente
+    document.getElementById('yearSpan').textContent = new Date().getFullYear();
+
+    // URL DEL BACKEND (HC PRO BACKEND FINAL v17)
+    const API_BASE = 'https://script.google.com/macros/s/AKfycby23mp1nZjCkX7jVckt_AIkPcALlpTnoCUGtjpIbvlmKWI-FyHwnp4HqQy78wC2yF5W/exec';
+    
+    // LLAVES DE CACHÉ LOCAL
+    const CACHE_KEY = 'hc_fitness_catalog_v8_lite';
+    const CACHE_EXTRA_KEY = 'hc_fitness_extra_v1';
+    const CACHE_META_KEY = 'hc_fitness_catalog_meta_v1';
+    const CACHE_TTL_MS = 1000 * 60 * 20; // 20 minutos
+
+    // ESTADO DE FILTROS DEL EMBUDO
+    const funnelState = {
+      objetivo: '',
+      nivel: '',
+      uso: '',
+      tag: '',
+      busqueda: ''
+    };
+    
+    let funnelListenersReady = false;
+
+    function initTheme() {
+      const btn = document.getElementById('themeToggleBtn');
+      const html = document.documentElement;
+      const savedTheme = localStorage.getItem('theme');
+
+      // Primera visita: siempre claro
+      if (savedTheme === 'dark') {
+        html.classList.add('dark');
+      } else {
+        html.classList.remove('dark');
+        if (!savedTheme) {
+          localStorage.setItem('theme', 'light');
+        }
+      }
+
+      btn.addEventListener('click', () => {
+        const isDark = html.classList.contains('dark');
+        if (isDark) {
+          html.classList.remove('dark');
+          localStorage.setItem('theme', 'light');
+        } else {
+          html.classList.add('dark');
+          localStorage.setItem('theme', 'dark');
+        }
+      });
+    }
+    initTheme();
+
+    const state = {
+      init: null,
+      catalogoFull: [],
+      catalogoFiltrado: [],
+      combos: [],
+      detalleData: [],
+      crossSellingData: [],
+      fullReady: false,
+      productoBySlug: {},
+      productoById: {},
+      heroIntervalId: null,
+      pageSize: 12,
+      currentPage: 1,
+      carrito: [],
+      productoDetalleActual: null,
+      comboDetalleActual: null,
+      isMayorista: sessionStorage.getItem('hc_is_mayorista') === 'true',
+      lastFilterSignature: ''
+    };
+
+    function setCacheWithMeta(key, data) {
+      sessionStorage.setItem(key, JSON.stringify(data));
+      sessionStorage.setItem(CACHE_META_KEY, JSON.stringify({ savedAt: Date.now() }));
+    }
+
+    function getCacheMeta() {
+      try {
+        return JSON.parse(sessionStorage.getItem(CACHE_META_KEY) || '{}');
+      } catch {
+        return {};
+      }
+    }
+
+    function logPerf(label, start) {
+      const ms = Math.round(performance.now() - start);
+      console.log(`[PERF] ${label}: ${ms}ms`);
+    }
+
+    function getSlugFromUrl() {
+      const path = window.location.pathname.replace(/\/+$/, '');
+      const parts = path.split('/').filter(Boolean);
+      if (parts.length >= 2 && parts[0].toLowerCase() === 'suplemento') {
+        return decodeURIComponent(parts[1]).toLowerCase();
+      }
+
+      const qp = new URLSearchParams(window.location.search);
+      return String(qp.get('slug') || '').trim().toLowerCase();
+    }
+
+    function buildProductoUrl(slug) {
+      return `/suplemento/${encodeURIComponent(String(slug || '').toLowerCase())}`;
+    }
+
+    function rememberExtraData(extraData) {
+      try {
+        sessionStorage.setItem(CACHE_EXTRA_KEY, JSON.stringify(extraData || {}));
+      } catch (_) {}
+    }
+
+    function getCachedExtraData() {
+      try {
+        const raw = sessionStorage.getItem(CACHE_EXTRA_KEY);
+        return raw ? JSON.parse(raw) : null;
+      } catch (_) {
+        return null;
+      }
+    }
+
+    async function fetchJSON(url, options) {
+      const res = await fetch(url, options);
+      const data = await res.json();
+      if (!res.ok || data?.status === 'error') {
+        throw new Error(data?.message || `Error en ${url}`);
+      }
+      return data;
+    }
+
+    function formatearPrecio(value) {
+      const n = Number(String(value).replace(/[^0-9.-]/g, '')) || 0;
+      return n.toLocaleString('es-CO');
+    }
+
+    function renderPrecioElite(precio) {
+      const n = cleanPriceLocal(precio);
+      const normalPrice = `$${formatearPrecio(n)}`;
+
+      // Solo formatea con "K" en versión móvil y si tiene la membresía elite activa
+      if (state.isMayorista) {
+        let kPrice = n;
+        if (n >= 1000) {
+          const v = n / 1000;
+          kPrice = `$${Number.isInteger(v) ? v : v.toFixed(1)}K`;
+        } else {
+          kPrice = normalPrice;
+        }
+        return `<span class="sm:hidden">${kPrice}</span><span class="hidden sm:inline">${normalPrice}</span>`;
+      }
+      return normalPrice;
+    }
+
+    function cleanPriceLocal(val) {
+      if(typeof val === "number") return val;
+      if(!val) return 0;
+      return Number(String(val).replace(/[^0-9.]/g,"")) || 0;
+    }
+    function escapeHTML(str) {
+      return String(str ?? '').replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;').replaceAll("'", '&#039;');
+    }
+    function sanitizeUrl(url) {
+      try {
+        const u = new URL(String(url ?? ''), window.location.href);
+        if (u.protocol === 'https:' || u.protocol === 'http:') return u.href;
+        return '';
+      } catch { return ''; }
+    }
+    function safeText(v) { return escapeHTML(v ?? ''); }
+    function safeImg(url) { return sanitizeUrl(url); }
+
+    function getYoutubeEmbed(url){
+      if(!url) return "";
+      try{
+        const u = new URL(url);
+        if(u.hostname.includes("youtu.be")){
+          return `https://www.youtube.com/embed/${u.pathname.replace("/","")}`;
+        }
+        const id = u.searchParams.get("v");
+        if(id){
+          return `https://www.youtube.com/embed/${id}`;
+        }
+      }catch(e){}
+      return "";
+    }
+
+    function extractYouTubeId(input) {
+      const s = String(input ?? '').trim();
+      if (!s) return '';
+      if (/^[a-zA-Z0-9_-]{11}$/.test(s)) return s;
+      try {
+        const u = new URL(s);
+        if (u.hostname.includes('youtu.be')) {
+          const id = u.pathname.replace('/', '');
+          return /^[a-zA-Z0-9_-]{11}$/.test(id) ? id : '';
+        }
+        const v = u.searchParams.get('v') || '';
+        if (/^[a-zA-Z0-9_-]{11}$/.test(v)) return v;
+        const m = u.pathname.match(/\/embed\/([a-zA-Z0-9_-]{11})/);
+        if (m && m[1]) return m[1];
+      } catch { }
+      return '';
+    }
+
+    function getItemKey(item) {
+      return `${item.tipo}|${String(item.id ?? item.slug ?? item.nombre ?? '')}`;
+    }
+
+    function normalizeText(str) {
+      return (str || '').toString().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
+    }
+
+    // Ñe'ẽpehẽnga ñeporandu hag̃ua
+    function getSearchTokens(value) {
+      return normalizeText(value)
+        .split(/\s+/)
+        .map(t => t.trim())
+        .filter(Boolean);
+    }
+
+    // Levenshtein ñemoha'ãnga
+    function levenshtein(a, b) {
+      const s = String(a || '');
+      const t = String(b || '');
+
+      const m = s.length;
+      const n = t.length;
+
+      if (!m) return n;
+      if (!n) return m;
+
+      const dp = Array.from({ length: m + 1 }, () => Array(n + 1).fill(0));
+
+      for (let i = 0; i <= m; i++) dp[i][0] = i;
+      for (let j = 0; j <= n; j++) dp[0][j] = j;
+
+      for (let i = 1; i <= m; i++) {
+        for (let j = 1; j <= n; j++) {
+          const cost = s[i - 1] === t[j - 1] ? 0 : 1;
+          dp[i][j] = Math.min(
+            dp[i - 1][j] + 1,
+            dp[i][j - 1] + 1,
+            dp[i - 1][j - 1] + cost
+          );
+        }
+      }
+
+      return dp[m][n];
+    }
+
+    // Ñeporandu ohechakuaáva jejavy
+    function fuzzyIncludes(fieldValue, query) {
+      const field = normalizeText(fieldValue);
+      const q = normalizeText(query);
+
+      if (!q) return true;
+      if (!field) return false;
+      if (field.includes(q)) return true;
+
+      const fieldTokens = getSearchTokens(field);
+      const queryTokens = getSearchTokens(q);
+
+      return queryTokens.every(qt => {
+        if (field.includes(qt)) return true;
+
+        return fieldTokens.some(ft => {
+          if (ft.includes(qt) || qt.includes(ft)) return true;
+
+          const dist = levenshtein(ft, qt);
+
+          if (qt.length <= 4) return dist <= 1;
+          return dist <= 2;
+        });
+      });
+    }
+
+    const DEFAULT_ON = new Set([
+      'MODULO_CATALOGO_CORE',
+      'MODULO_PRODUCTO_DETALLE',
+      'MODULO_COMBOS_PRO',
+      'MODULO_HERO_CARRUSEL',
+      'MODULO_CROSSELING'
+    ]);
+
+    function getSistemaConfig() {
+      return (
+        state.init?.sistema ||
+        state.init?.config ||
+        state.init?.config_sistema ||
+        {}
+      );
+    }
+
+    function isOn(key) {
+      const sistema = getSistemaConfig();
+
+      if (!sistema || typeof sistema !== 'object' || Object.keys(sistema).length === 0) {
+        return DEFAULT_ON.has(key);
+      }
+
+      const raw = sistema[key];
+
+      if (raw && typeof raw === 'object') {
+        return isModuloOn(raw.VALOR ?? raw.valor ?? raw.ACTIVO ?? raw.ESTADO);
+      }
+
+      if (raw === undefined) {
+        return DEFAULT_ON.has(key);
+      }
+
+      return isModuloOn(raw);
+    }
+
+    function isModuloOn(valor) {
+      if (valor === undefined || valor === null || valor === '') return false;
+      const v = String(valor).trim().toUpperCase();
+      return ['SI', 'SÍ', 'ON', 'ACTIVO', 'OK', '1', 'TRUE', 'VERDADERO'].includes(v);
+    }
+
+    function normalizeConfigKey(v) {
+      return String(v || '')
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/[^a-zA-Z0-9]+/g, '_')
+        .replace(/^_+|_+$/g, '')
+        .toUpperCase()
+        .trim();
+    }
+
+    // 🌟 NUEVO HELPER: Lee columnas ignorando espacios ocultos o errores en los títulos del Sheet
+    function getRowProp(row, possibleNames) {
+      if (!row) return undefined;
+      const keys = Object.keys(row);
+      for (let k of keys) {
+        const normK = normalizeConfigKey(k);
+        if (possibleNames.includes(normK)) return row[k];
+      }
+      return undefined;
+    }
+
+    function getConfigNegocioRow(clave) {
+      const rows = Array.isArray(state.init?.negocioRows) ? state.init.negocioRows : [];
+      const target = normalizeConfigKey(clave);
+
+      return rows.find(r => {
+        const rowKey = getRowProp(r, ['CLAVE', 'KEY']) ?? '';
+        return normalizeConfigKey(rowKey) === target;
+      }) || null;
+    }
+
+    function isConfigNegocioVisible(clave) {
+      // PROTECCIÓN DE CACHÉ: Si el backend no ha sincronizado aún, usamos caché para no borrar el logo
+      if (!state.init?.negocioRows || state.init.negocioRows.length === 0) {
+        const legacyVal = state.init?.negocio?.[clave] || state.init?.negocio?.[normalizeConfigKey(clave)];
+        return !!legacyVal;
+      }
+
+      const row = getConfigNegocioRow(clave);
+      if (!row) return false;
+
+      const disponible = getRowProp(row, ['DISPONIBLE', 'ACTIVO', 'ESTADO']) ?? '';
+      const frontend = getRowProp(row, ['FRONTEND']) || 'AMBOS';
+
+      return isModuloOn(disponible) && validarFrontend(frontend);
+    }
+
+    function getConfigNegocioValue(clave, fallback = '') {
+      const row = getConfigNegocioRow(clave);
+
+      if (row) {
+        const valor = getRowProp(row, ['VALOR', 'VALUE']);
+        if (valor !== undefined && valor !== null && String(valor).trim() !== '') {
+          return String(valor).trim();
+        }
+      }
+
+      const legacy = state.init?.negocio || {};
+      const legacyKey = Object.keys(legacy).find(
+        k => normalizeConfigKey(k) === normalizeConfigKey(clave)
+      );
+
+      if (legacyKey) {
+        const v = legacy[legacyKey];
+        if (v !== undefined && v !== null && String(v).trim() !== '') {
+          return String(v).trim();
+        }
+      }
+
+      return fallback;
+    }
+
+    function getConfigNegocioText(clave, fallback = '') {
+      return String(getConfigNegocioValue(clave, fallback) || '').trim();
+    }
+
+    function getConfigNegocioImageUrl(clave, fallback = '') {
+      return safeImg(getConfigNegocioValue(clave, fallback));
+    }
+
+    // CORRECCIÓN CRÍTICA: NO usamos `validarFrontend` aquí para evitar que el botón se auto-oculte
+    function isMayoristaEnabled() {
+      return true;
+    }
+
+    function validarFrontend(tipo) {
+      const t = String(tipo || 'AMBOS').toUpperCase();
+      if (t === "AMBOS") return true;
+      if (t === "CLIENTES" && !state.isMayorista) return true;
+      if (t === "MAYORISTAS" && state.isMayorista) return true;
+      return false;
+    }
+
+    // --- HELPER DE CONVERSIÓN Y PRECIOS ---
+
+    function normalizeObjetivoSheet(value) {
+      const v = normalizeText(value)
+        .replace(/[^\p{L}\p{N}\s]/gu, '')
+        .replace(/\s+/g, ' ')
+        .trim()
+        .toUpperCase();
+
+      if (v.includes('VOLUMEN') || v.includes('SUBIR MASA')) return 'SUBIR MASA';
+      if (v.includes('DEFINICION') || v.includes('QUEMAR GRASA')) return 'QUEMAR GRASA';
+      if (v.includes('SALUD') || v.includes('SALUD INTEGRAL')) return 'SALUD INTEGRAL';
+
+      return v;
+    }
+
+    function getObjetivoLabel(obj) {
+      const normal = normalizeObjetivoSheet(obj);
+
+      const map = {
+        'SUBIR MASA': 'Subir masa muscular',
+        'QUEMAR GRASA': 'Definir y quemar grasa',
+        'SALUD INTEGRAL': 'Mejorar salud y bienestar'
+      };
+
+      return map[normal] || 'Mejorar tu rendimiento';
+    }
+
+    function getUsoLabel(uso) {
+      const u = normalizeText(uso);
+      if (u.includes('antes')) return 'Antes de entrenar';
+      if (u.includes('despues')) return 'Después de entrenar';
+      if (u.includes('diario')) return 'Uso diario';
+      return '';
+    }
+
+    // PRECIOS MULTINIVEL PRODUCTOS (Mejorado para leer columnas con espacios)
+    function getPriceTiersProducto(producto) {
+      const base = cleanPriceLocal(producto.PRECIO_BASE_COP || producto.precio || 0);
+      const distribuidor = cleanPriceLocal(producto.PRECIO_DISTRIBUIDOR || producto['PRECIO DISTRIBUIDOR'] || 0);
+      const mayorista = cleanPriceLocal(producto.PRECIO_MAYORISTA || producto['PRECIO MAYORISTA'] || 0);
+      const entrenador = cleanPriceLocal(producto.PRECIO_ENTRENADOR || producto['PRECIO ENTRENADOR'] || 0);
+
+      return { distribuidor, mayorista, entrenador, base };
+    }
+
+    function getPrecioMayoristaProducto(producto) {
+      const tiers = getPriceTiersProducto(producto);
+      return tiers.mayorista || 0;
+    }
+
+    function getPrecioPublicoProducto(producto) {
+      return cleanPriceLocal(producto.precio || producto.PRECIO_BASE_COP || 0);
+    }
+
+    // PRECIOS MULTINIVEL COMBOS (Mejorado para leer columnas con espacios)
+    function getPriceTiersCombo(combo) {
+      const base = cleanPriceLocal(combo.PRECIO_COMBO || 0);
+      const distribuidor = cleanPriceLocal(combo.PRECIO_DISTRIBUIDOR || combo['PRECIO DISTRIBUIDOR'] || 0);
+      const mayorista = cleanPriceLocal(combo.PRECIO_COMBO_MAYORISTA || combo['PRECIO COMBO MAYORISTA'] || combo.PRECIO_MAYORISTA || combo['PRECIO MAYORISTA'] || 0);
+      const entrenador = cleanPriceLocal(combo.PRECIO_ENTRENADOR || combo['PRECIO ENTRENADOR'] || 0);
+
+      return { distribuidor, mayorista, entrenador, base };
+    }
+
+    function getPrecioMayoristaCombo(combo) {
+      const tiers = getPriceTiersCombo(combo);
+      return tiers.mayorista || 0;
+    }
+
+    function getPrecioPublicoCombo(combo) {
+      return cleanPriceLocal(combo.PRECIO_COMBO_COP || combo.PRECIO_COMBO || 0);
+    }
+
+    function getGananciaProducto(producto) {
+      const publico = getPrecioPublicoProducto(producto);
+      const mayorista = getPrecioMayoristaProducto(producto);
+      return Math.max(0, publico - mayorista);
+    }
+
+    function getHookProducto(p) {
+      const objetivo = normalizeObjetivoSheet(p.objetivo);
+      const uso = getUsoLabel(p.USO || p.uso);
+      const cat = normalizeText(p.categoriaNombre || '');
+
+      if (uso === 'Antes de entrenar') return 'Antes de entrenar';
+      if (uso === 'Después de entrenar') return 'Post-entreno';
+      if (uso === 'Uso diario') return 'Uso diario';
+
+      if (objetivo === 'SUBIR MASA') {
+        if (cat.includes('prote')) return 'Recuperación muscular';
+        if (cat.includes('creatina')) return 'Fuerza y volumen';
+        return 'Para subir masa';
+      }
+
+      if (objetivo === 'QUEMAR GRASA') {
+        if (cat.includes('quem')) return 'Definición muscular';
+        if (cat.includes('preent')) return 'Energía para definir';
+        return 'Para quemar grasa';
+      }
+
+      if (objetivo === 'SALUD INTEGRAL') {
+        if (cat.includes('vitamina')) return 'Salud y energía';
+        return 'Bienestar diario';
+      }
+
+      return 'Rendimiento deportivo';
+    }
+
+    function getSubhookProducto(p) {
+      const objetivo = getObjetivoLabel(p.objetivo);
+      const uso = getUsoLabel(p.USO || p.uso);
+      if (uso) return `${objetivo} · ${uso}`;
+      return objetivo;
+    }
+
+    function getTagObjetivo(p) {
+      const obj = normalizeObjetivoSheet(p.objetivo);
+
+      if (obj === 'SUBIR MASA') return '💪 Subir masa';
+      if (obj === 'QUEMAR GRASA') return '🔥 Quemar grasa';
+      if (obj === 'SALUD INTEGRAL') return '❤️ Salud integral';
+
+      return '🎯 Objetivo';
+    }
+
+    function getCartMetrics() {
+      let total = 0;
+      let publico = 0;
+      let cantidad = 0;
+
+      state.carrito.forEach(item => {
+        const qty = item.cantidad || 1;
+        total += (item.precio || 0) * qty;
+        publico += (item.precioBase || item.precio || 0) * qty;
+        cantidad += qty;
+      });
+
+      return {
+        total,
+        publico,
+        cantidad,
+        ganancia: Math.max(0, publico - total)
+      }
+    }
+
+    function getCartHeaderCopy() {
+      const objetivo = normalizeObjetivoSheet(funnelState.objetivo);
+
+      if (state.isMayorista) return 'Tu pedido está listo con precio Elite.';
+      if (objetivo === 'SUBIR MASA') return 'Estás a un paso de acelerar tu masa muscular.';
+      if (objetivo === 'QUEMAR GRASA') return 'Estás a un paso de definir tu cuerpo sin perder músculo.';
+      if (objetivo === 'SALUD INTEGRAL') return 'Estás a un paso de recuperar tu energía y vitalidad.';
+      return 'Estás a un paso de mejorar tu rendimiento.';
+    }
+
+    function getFunnelObjectiveText() {
+      return funnelState.objetivo ? getObjetivoLabel(funnelState.objetivo) : 'mejorar mi rendimiento';
+    }
+
+    function updateFloatingButtons() {
+      const wa = document.getElementById('floatingWhatsAppButton');
+      const cart = document.getElementById('floatingCartButton');
+      const hasCart = Array.isArray(state.carrito) && state.carrito.length > 0;
+
+      if (wa) {
+        wa.classList.remove('bottom-24', 'bottom-32', 'bottom-36', 'sm:bottom-20', 'sm:bottom-28');
+        wa.classList.add(hasCart ? 'bottom-24' : 'bottom-20');
+        wa.classList.add(hasCart ? 'sm:bottom-24' : 'sm:bottom-20');
+      }
+
+      if (cart) {
+        cart.classList.remove('bottom-4');
+        cart.classList.add('bottom-4');
+        if (hasCart) {
+          cart.classList.remove('hidden');
+          cart.classList.add('flex');
+        } else {
+          cart.classList.add('hidden');
+          cart.classList.remove('flex');
+        }
+      }
+    }
+
+    // ------------------------------------------------------
+    let loadingTimerInterval;
+    let loadingMessageInterval;
+    const loadingMessages = [
+      "Cargando el arsenal deportivo...",
+      "Calculando descuentos VIP...",
+      "Preparando la ciencia detrás de tu meta...",
+      "Alistando protocolos comprobados..."
+    ];
+
+    function startLoadingUI() {
+      const timerEl = document.getElementById('loadingTimer');
+      const msgEl = document.getElementById('loadingMessage');
+      let startTime = Date.now();
+      let msgIdx = 0;
+
+      timerEl.textContent = '0.0s';
+      msgEl.textContent = loadingMessages[0];
+      msgEl.style.opacity = 1;
+
+      loadingTimerInterval = setInterval(() => {
+        const diff = (Date.now() - startTime) / 1000;
+        timerEl.textContent = diff.toFixed(1) + 's';
+      }, 100);
+
+      loadingMessageInterval = setInterval(() => {
+        msgEl.style.opacity = 0; 
+        setTimeout(() => {
+          msgIdx = (msgIdx + 1) % loadingMessages.length;
+          msgEl.textContent = loadingMessages[msgIdx];
+          msgEl.style.opacity = 1; 
+        }, 300);
+      }, 2500); 
+    }
+
+    function stopLoadingUI() {
+      clearInterval(loadingTimerInterval);
+      clearInterval(loadingMessageInterval);
+
+      const overlay = document.getElementById('loadingOverlay');
+      if (!overlay) return;
+
+      overlay.style.opacity = '0';
+      overlay.style.pointerEvents = 'none';
+
+      setTimeout(() => {
+        overlay.classList.add('hidden');
+        overlay.style.opacity = '';
+        overlay.style.pointerEvents = '';
+      }, 250);
+    }
+
+    function renderSkeletons(count) {
+      const grid = document.getElementById('gridSuplementos');
+      grid.innerHTML = '';
+      for (let i = 0; i < count; i++) {
+        const sk = document.createElement('div');
+        sk.className = 'skeleton-card space-y-3';
+        sk.innerHTML = `
+                  <div class="aspect-[4/5] rounded-lg w-full skeleton-pulse"></div>
+                  <div class="h-4 rounded w-3/4 skeleton-pulse"></div>
+                  <div class="h-3 rounded w-1/2 skeleton-pulse"></div>
+                  <div class="h-10 rounded-lg w-full mt-2 skeleton-pulse"></div>
+               `;
+        grid.appendChild(sk);
+      }
+    }
+
+    window.addEventListener('popstate', async () => {
+      const slug = getSlugFromUrl();
+
+      if (slug) {
+        await hydrateProductoDesdeSlug(slug, true);
+        abrirDetalleProducto(slug, { fromUrl: true });
+      } else {
+        const overlay = document.getElementById('detalleProductoOverlay');
+        if (overlay && !overlay.classList.contains('hidden')) {
+          cerrarDetalleProducto();
+        }
+      }
+    });
+
+    document.addEventListener('DOMContentLoaded', () => {
+      bootCatalogo();
+      setupCartUI();
+      
+      if (state.isMayorista) {
+        document.getElementById('badgeMayorista').classList.remove('hidden');
+        document.getElementById('btnSalirMayorista').classList.remove('hidden');
+        document.getElementById('btnAbrirMayorista').classList.add('hidden');
+      }
+    });
+
+    async function bootCatalogo() {
+      const cachedData = sessionStorage.getItem(CACHE_KEY);
+      const cachedExtra = getCachedExtraData();
+      const cacheMeta = getCacheMeta();
+      const isFreshCache = cacheMeta.savedAt && (Date.now() - cacheMeta.savedAt < CACHE_TTL_MS);
+
+      if (cachedData) {
+        const parsed = JSON.parse(cachedData);
+
+        processAndApplyData({
+          initData: parsed.initData || {},
+          catData: parsed.catData || {},
+          extraData: cachedExtra || { detalle: [], combos: [], cross: [] }
+        });
+
+        document.getElementById('loadingOverlay').classList.add('hidden');
+
+        const refreshCall = () => {
+          window.requestIdleCallback
+            ? requestIdleCallback(() => fetchDataFromBackend(true).catch(console.error), { timeout: 4000 })
+            : setTimeout(() => fetchDataFromBackend(true).catch(console.error), 3000);
+        };
+
+        if (!isFreshCache) {
+          refreshCall();
+        } else {
+          setTimeout(refreshCall, 3000);
+        }
+
+        const slug = getSlugFromUrl();
+        if (slug) {
+          await hydrateProductoDesdeSlug(slug, true);
+          abrirDetalleProducto(slug, { fromUrl: true });
+        }
+
+        return;
+      }
+
+      const loadingOverlay = document.getElementById('loadingOverlay');
+
+      let loaderShown = false;
+      const loaderDelay = setTimeout(() => {
+        loaderShown = true;
+        loadingOverlay.classList.remove('hidden');
+        startLoadingUI();
+        renderSkeletons(state.pageSize);
+      }, 300);
+
+      await fetchDataFromBackend(false);
+
+      clearTimeout(loaderDelay);
+
+      if (!loaderShown) {
+        loadingOverlay.classList.add('hidden');
+      }
+
+      const slug = getSlugFromUrl();
+      if (slug) {
+        await hydrateProductoDesdeSlug(slug, true);
+        abrirDetalleProducto(slug, { fromUrl: true });
+      }
+    }
+
+    async function fetchDataFromBackend(isSilent) {
+      try {
+        // 🔥 MAGIA JAMSTACK: Basaentayo iti napartak a static file nga inaramid ti Netlify
+        const payload = await fetchJSON('/data.json');
+        
+        setCacheWithMeta(CACHE_KEY, payload);
+        rememberExtraData(payload.extraData);
+
+        processAndApplyData(payload);
+
+        if (!isSilent) {
+          setTimeout(() => {
+            stopLoadingUI();
+            const overlay = document.getElementById('loadingOverlay');
+            if(overlay) overlay.classList.add('hidden');
+          }, 300);
+        }
+      } catch (err) {
+        console.error("Biddut iti panangbasa ti lokal a data.json:", err);
+        if (!isSilent) {
+          const appRoot = document.getElementById('appRoot');
+          if (appRoot) {
+            appRoot.innerHTML = '<div class="mt-10 text-center text-sm text-red-500 font-mono p-4 bg-red-50 rounded-xl">Biddut iti panagkarga ti lokal a katalogo. I-reload ti panid.</div>';
+          }
+          stopLoadingUI();
+          const overlay = document.getElementById('loadingOverlay');
+          if(overlay) overlay.classList.add('hidden');
+        }
+      }
+    }
+
+    function preloadAboveFoldImages(productos = [], limit = 8) {
+      productos.slice(0, limit).forEach(p => {
+        const src = safeImg(p.imagen || p.IMAGEN_PRINCIPAL_URL || '');
+        if (!src) return;
+        const img = new Image();
+        img.decoding = 'async';
+        img.src = src;
+      });
+    }
+
+    function processAndApplyData(payload) {
+      const initData = payload?.initData || {};
+      const catData = payload?.catData || {};
+      const extraData = payload?.extraData || {};
+
+      state.fullReady = false;
+      state.productoBySlug = {};
+      state.productoById = {};
+      state.productoDetalleActual = null;
+      state.comboDetalleActual = null;
+
+      state.init = initData || {};
+
+      if (!state.init.sistema && !state.init.config && !state.init.config_sistema) {
+        state.init.sistema = {};
+      }
+
+      // 🔥 CORRECCIÓN CRÍTICA: Búsqueda flexible del array de productos
+      let rawCat = [];
+      if (Array.isArray(catData)) {
+        rawCat = catData;
+      } else if (catData) {
+        rawCat = catData.catalogo_lite || catData.catalogo || catData.productos || catData.data || [];
+        if (!Array.isArray(rawCat)) rawCat = [];
+      }
+      
+      console.log("📦 Total productos crudos recibidos:", rawCat.length);
+
+      state.combos = Array.isArray(extraData.combos) ? extraData.combos : [];
+      state.detalleData = Array.isArray(extraData.detalle) ? extraData.detalle : [];
+      state.crossSellingData = Array.isArray(extraData.cross) ? extraData.cross : [];
+
+      const categoriasMap = {};
+      if (Array.isArray(state.init.categorias)) {
+        state.init.categorias.forEach(c => {
+          categoriasMap[c.ID_CATEGORIAS] = {
+            nombre: c.NOMBRE_CATEGORIA,
+            slug: c.SLUG_CATEGORIA,
+            tipoObjetivo: c.TIPO_OBJETIVO
+          };
+        });
+      }
+
+      state.catalogoFull = rawCat
+        .filter(p => {
+          // 🔥 Si el endpoint lite elimina la columna para ahorrar peso, asumimos que viene activo
+          if (p.ACTIVO === undefined && p.estado === undefined && p.ESTADO === undefined) { 
+            return true; 
+          }
+          const valorActivo = String(p.ACTIVO || p.estado || p.ESTADO || '').trim().toUpperCase();
+          return ['SI', 'SÍ', 'ON', 'ACTIVO', 'OK', '1', 'TRUE', 'VERDADERO'].includes(valorActivo);
+        })
+        .map(p => {
+          const catId = p.ID_CATEGORIAS || p.categoriaId;
+          const catInfo = categoriasMap[catId] || {};
+          const etiquetaFinal = p.etiqueta || p.ETIQUETA || '';
+          const objetivoFinal = normalizeObjetivoSheet(catInfo.tipoObjetivo || p.objetivo || '');
+          const nivelFinal = String(p.NIVEL || p.TIPO_CLIENTE || '').trim().toUpperCase();
+
+          return {
+            ...p,
+            id: p.id || p.ID_PRODUCTOS_CORE,
+            nombre: p.nombre || p.NOMBRE || '',
+            slug: (p.slug || p.SLUG || '').toLowerCase(),
+            marca: p.marca || p.MARCA || 'Sin Marca',
+            imagen: p.imagen || p.IMAGEN_PRINCIPAL_URL || '',
+            categoria: p.CATEGORIA || catInfo.nombre || '',
+            subcategoria: p.SUBCATEGORIA || catInfo.nombre || '',
+            categoriaNombre: catInfo.nombre || p.categoriaNombre || p.CATEGORIA || 'General',
+            categoriaSlug: catInfo.slug || p.categoriaSlug || 'general',
+            objetivo: objetivoFinal,
+            tipoCliente: normalizeText(p.TIPO_CLIENTE || ''),
+            NIVEL: nivelFinal,
+            uso: normalizeText(p.USO || ''),
+            USO: p.USO || '',
+            beneficio: p.BENEFICIO_PRINCIPAL || '',
+            etiqueta: etiquetaFinal,
+            esOferta:
+              p.esOferta === true ||
+              String(etiquetaFinal).toUpperCase() === 'OFERTA' ||
+              normalizeText(etiquetaFinal).includes('oferta'),
+            destacado: String(p.DESTACADO || '').toUpperCase(),
+            stockVisible: Number(p.STOCK_VISIBLE) || 0,
+            mensajeStock: p.MENSAJE_STOCK || '',
+            precio: p.precio || p.PRECIO_BASE_COP || 0,
+            descripcion_corta: p.descripcion_corta || p.DESCRIPCION_CORTA || '',
+            variantes: Array.isArray(p.variantes) ? p.variantes : []
+          };
+        });
+        
+      console.log("✅ Total productos aprobados y listos para mostrarse:", state.catalogoFull.length);
+
+      const byId = {};
+      const bySlug = {};
+
+      state.catalogoFull.forEach(p => {
+        if (p.id) byId[String(p.id)] = p;
+        if (p.slug) bySlug[String(p.slug).toLowerCase()] = p;
+      });
+
+      state.productoById = byId;
+      state.productoBySlug = bySlug;
+
+      state.catalogoFiltrado = [...state.catalogoFull];
+      preloadAboveFoldImages(state.catalogoFiltrado, Math.min(state.pageSize, 6));
+      state.currentPage = 1;
+      state.fullReady = true;
+
+      applyInitDataToUI();
+      applySistemaConfig();
+      setupFunnelListeners();
+      aplicarFiltros();
+    }
+
+    function applyInitDataToUI() {
+      const init = state.init || {};
+      const hero = init.hero || [];
+      const redes = init.redes || [];
+
+      // ========= HEADER =========
+      const logoContainer = document.getElementById('logoContainer');
+      const logoVisible = isConfigNegocioVisible('LOGO_URL');
+      const logoUrl = getConfigNegocioImageUrl('LOGO_URL', '');
+
+      if (logoContainer) {
+        if (!logoVisible) {
+          logoContainer.classList.add('hidden');
+          logoContainer.innerHTML = '';
+        } else {
+          logoContainer.classList.remove('hidden');
+
+          if (logoUrl) {
+            logoContainer.innerHTML = '';
+            const img = document.createElement('img');
+            img.src = logoUrl;
+            img.alt = 'Logo';
+            img.className = 'w-full h-full object-contain';
+            img.onerror = () => {
+              logoContainer.innerHTML = `<span class="text-hc-dark dark:text-hc-neon font-extrabold text-xl">HC</span>`;
+            };
+            logoContainer.appendChild(img);
+          } else {
+            logoContainer.innerHTML = `<span class="text-hc-dark dark:text-hc-neon font-extrabold text-xl">HC</span>`;
+          }
+        }
+      }
+
+      const nombreNegocio = isConfigNegocioVisible('NOMBRE_NEGOCIO')
+        ? getConfigNegocioText('NOMBRE_NEGOCIO', 'HC FITNESS')
+        : 'HC FITNESS';
+
+      const nombreNegocioEl = document.getElementById('nombreNegocio');
+      if (nombreNegocioEl) {
+        nombreNegocioEl.textContent = nombreNegocio;
+        
+        // PATCH 9: COLOR_PRINCIPAL
+        const colorPrincipal = isConfigNegocioVisible('COLOR_PRINCIPAL')
+          ? getConfigNegocioText('COLOR_PRINCIPAL', '')
+          : '';
+        if (colorPrincipal) {
+          nombreNegocioEl.style.color = colorPrincipal;
+        } else {
+          nombreNegocioEl.style.color = '';
+        }
+      }
+
+      const ciudadBase = isConfigNegocioVisible('CIUDAD_BASE')
+        ? getConfigNegocioText('CIUDAD_BASE', '')
+        : '';
+
+      const mensajeBienvenida = isConfigNegocioVisible('MENSAJE_BIENVENIDA')
+        ? getConfigNegocioText('MENSAJE_BIENVENIDA', `Catálogo oficial de ${nombreNegocio}`)
+        : `Catálogo oficial de ${nombreNegocio}`;
+
+      const subtituloEl = document.getElementById('subtituloHeader');
+      if (subtituloEl) {
+        subtituloEl.textContent = ciudadBase
+          ? `${mensajeBienvenida} · ${ciudadBase}`
+          : mensajeBienvenida;
+      }
+
+      // ========= HERO =========
+      setTimeout(() => {
+        renderHero(hero);
+      }, 300);
+
+      // ========= VIDEOS =========
+      const playlistSection = document.getElementById('playlistSection');
+      const playlistContainer = document.getElementById('playlistContainer');
+      const playlistInfo = document.getElementById('playlistInfo');
+
+      const videoKey = state.isMayorista ? 'URL_VIDEO_MAYORISTAS' : 'URL_VIDEO_CLIENTES';
+      const videoUrl = isConfigNegocioVisible(videoKey)
+        ? getConfigNegocioText(videoKey, '')
+        : '';
+
+      if (isOn('MODULO_VIDEOS') && videoUrl && playlistSection && playlistContainer) {
+        const embed = getYoutubeEmbed(videoUrl);
+
+        if (embed) {
+          playlistContainer.innerHTML = `
+            <iframe 
+              src="${embed}" 
+              class="w-full h-full"
+              frameborder="0"
+              allowfullscreen>
+            </iframe>
+          `;
+          if (playlistInfo) {
+            playlistInfo.textContent = state.isMayorista
+              ? 'Video recomendado Membresía Elite'
+              : 'Video recomendado HC Fitness';
+          }
+          playlistSection.classList.remove('hidden');
+        } else {
+          playlistContainer.innerHTML = '';
+          playlistSection.classList.add('hidden');
+        }
+      } else if (playlistSection) {
+        if (playlistContainer) playlistContainer.innerHTML = '';
+        playlistSection.classList.add('hidden');
+      }
+
+      // ========= REDES =========
+      const redesContainer = document.getElementById('redesContainer');
+      if (redesContainer) {
+        redesContainer.innerHTML = '';
+        if (redes && redes.length) {
+          redes
+            .filter(r => isModuloOn(r.ESTADO) && validarFrontend(r.FRONTEND || r.DISPONIBLE))
+            .forEach(r => {
+              const safe = sanitizeUrl(r.URL_REDES_SOCIALES);
+              if (!safe) return;
+
+              const a = document.createElement('a');
+              a.href = safe;
+              a.target = '_blank';
+              a.rel = 'noopener noreferrer';
+              a.className = 'px-3 py-1.5 rounded-full bg-gray-50 dark:bg-white/5 border border-gray-200 dark:border-white/10 text-[11px] font-bold text-gray-600 dark:text-gray-100 hover:border-hc-purple dark:hover:border-hc-neon hover:text-hc-purple dark:hover:text-hc-neon transition';
+              a.textContent = r.RED_SOCIAL;
+              redesContainer.appendChild(a);
+            });
+        }
+      }
+
+      // ========= CALLOUT CANAL WHATSAPP =========
+      const whatsappCallout = document.getElementById('whatsappCallout');
+      const btnWhatsappCallout = document.getElementById('btnWhatsappCallout');
+
+      const canalWhatsappUrl = isConfigNegocioVisible('WHATSAPP_CANAL')
+        ? getConfigNegocioText('WHATSAPP_CANAL', '')
+        : '';
+      const urlCanal = sanitizeUrl(canalWhatsappUrl);
+      const isCanalVisible = isOn('MODULO_CANAL_WHATSAPP') && !!urlCanal;
+
+      if (whatsappCallout) {
+        if (isCanalVisible) {
+          whatsappCallout.classList.remove('hidden');
+          if (btnWhatsappCallout) {
+            btnWhatsappCallout.onclick = () => window.open(urlCanal, '_blank');
+          }
+        } else {
+          whatsappCallout.classList.add('hidden');
+          if (btnWhatsappCallout) btnWhatsappCallout.onclick = null;
+        }
+      }
+
+      // ========= FOOTER MARCA =========
+      const footerBrandName = document.getElementById('footerBrandName');
+      if (footerBrandName) {
+        footerBrandName.textContent = nombreNegocio || 'HC FITNESS';
+      }
+
+      const currentYear = new Date().getFullYear();
+      const elCopy = document.getElementById('footerCopyright');
+      if (elCopy) {
+        elCopy.innerHTML = `
+          © ${currentYear} 
+          <a href="https://suplementoshc.com" target="_blank" rel="noopener noreferrer" class="hover:text-hc-purple dark:hover:text-hc-neon underline-offset-2 hover:underline font-semibold">
+            SuplementosHC
+          </a>. 
+          Todos los derechos reservados. · 
+          Desarrollado por 
+          <a href="https://ganaclientes.co" target="_blank" rel="noopener noreferrer" class="hover:text-hc-purple dark:hover:text-hc-neon underline-offset-2 hover:underline font-semibold">
+            GanaClientes
+          </a>
+        `;
+      }
+
+      // ========= FOOTER CONTACTO =========
+      const elCity = document.getElementById('footerCity');
+      if (elCity) {
+        if (ciudadBase) {
+          elCity.querySelector('.txt').textContent = ciudadBase;
+          elCity.classList.remove('hidden');
+        } else {
+          elCity.querySelector('.txt').textContent = '';
+          elCity.classList.add('hidden');
+        }
+      }
+
+      // PATCH 7: DIRECCION
+      const direccion = isConfigNegocioVisible('DIRECCION')
+        ? getConfigNegocioText('DIRECCION', '')
+        : '';
+      const elAddress = document.getElementById('footerAddress');
+      if (elAddress) {
+        if (direccion) {
+          elAddress.querySelector('.txt').textContent = direccion;
+          elAddress.classList.remove('hidden');
+        } else {
+          elAddress.querySelector('.txt').textContent = '';
+          elAddress.classList.add('hidden');
+        }
+      }
+
+      const emailNegocio = isConfigNegocioVisible('EMAIL_NEGOCIO')
+        ? getConfigNegocioText('EMAIL_NEGOCIO', '')
+        : '';
+      const elEmail = document.getElementById('footerEmail');
+      if (elEmail) {
+        if (emailNegocio) {
+          elEmail.querySelector('.txt').textContent = emailNegocio;
+          elEmail.classList.remove('hidden');
+        } else {
+          elEmail.querySelector('.txt').textContent = '';
+          elEmail.classList.add('hidden');
+        }
+      }
+
+      const whatsappCore = isConfigNegocioVisible('WHATSAPP_CORE')
+        ? getConfigNegocioText('WHATSAPP_CORE', '')
+        : '';
+      const elPhone = document.getElementById('footerPhone');
+      if (elPhone) {
+        if (whatsappCore) {
+          elPhone.querySelector('.txt').textContent = whatsappCore;
+          elPhone.classList.remove('hidden');
+        } else {
+          elPhone.querySelector('.txt').textContent = '';
+          elPhone.classList.add('hidden');
+        }
+      }
+
+      // ========= BOTON FLOTANTE WHATSAPP =========
+      const floatingWa = document.getElementById('floatingWhatsAppButton');
+      if (floatingWa) {
+        const phoneDigits = (whatsappCore || '').replace(/[^0-9]/g, '');
+        if (phoneDigits) {
+          floatingWa.href = `https://wa.me/${phoneDigits}?text=Hola,%20tengo%20una%20consulta%20sobre%20los%20suplementos`;
+          floatingWa.classList.remove('hidden');
+        } else {
+          floatingWa.href = '#';
+          floatingWa.classList.add('hidden');
+        }
+      }
+
+      // PATCH 10: LOGIN MAYORISTA BUTTON
+      const btnAbrirMayorista = document.getElementById('btnAbrirMayorista');
+      if (btnAbrirMayorista && !state.isMayorista) {
+        if (isMayoristaEnabled()) {
+          btnAbrirMayorista.classList.remove('hidden');
+        } else {
+          btnAbrirMayorista.classList.add('hidden');
+        }
+      }
+
+      updateFloatingButtons();
+      renderPoliticas();
+    }
+
+    function applySistemaConfig() {
+      if (!isOn('MODULO_COMBOS_PRO')) {
+        const secCombos = document.getElementById('sectionCombos');
+        if (secCombos) secCombos.classList.add('hidden');
+        const tagCombos = document.querySelector('button[data-val="COMBOS"]');
+        if(tagCombos) tagCombos.classList.add('hidden');
+      }
+      if (!isOn('MODULO_CATALOGO_CORE')) {
+        const inputBusqueda = document.getElementById('inputBusqueda');
+        if (inputBusqueda) inputBusqueda.disabled = true;
+      }
+    }
+
+    function renderPoliticas() {
+      const footerLinks = document.getElementById('footerLinks');
+      const politicasData = (state.init && state.init.politicas) || [];
+
+      footerLinks.innerHTML = '';
+      
+      const aInicio = document.createElement('a');
+      aInicio.href = '#';
+      aInicio.className = 'hover:text-hc-purple dark:hover:text-hc-neon transition hover:underline';
+      aInicio.textContent = 'Inicio';
+      aInicio.onclick = (e) => { e.preventDefault(); window.scrollTo({top:0, behavior:'smooth'}); };
+      footerLinks.appendChild(aInicio);
+
+      if (politicasData.length) {
+        const activos = politicasData.filter(p => isModuloOn(p.ACTIVO) && validarFrontend(p.FRONTEND || p.DISPONIBLE));
+        
+        activos.forEach(p => {
+          if (!p.URL_POLITICA) return;
+          const safe = sanitizeUrl(p.URL_POLITICA);
+          if (!safe) return;
+          
+          const a = document.createElement('a');
+          a.href = safe; 
+          a.target = '_blank'; 
+          a.rel = 'noopener noreferrer';
+          a.className = 'hover:text-hc-purple dark:hover:text-hc-neon transition hover:underline';
+          a.textContent = p.NOMBRE_POLITICA || 'Política';
+          footerLinks.appendChild(a);
+        });
+      }
+    }
+
+    function renderHero(items) {
+      if (state.heroIntervalId) { clearInterval(state.heroIntervalId); state.heroIntervalId = null; }
+      
+      const heroContainer = document.getElementById('heroCarousel');
+      const heroSection = document.getElementById('heroSection');
+      if (!heroContainer || !heroSection) return;
+
+      const activeItems = (items || []).filter(i => {
+        const estadoFila = String(i.ACTIVO ?? i.ESTADO ?? '').trim().toUpperCase();
+        const filaActiva = ['SI', 'SÍ', 'ON', 'ACTIVO', 'OK', '1'].includes(estadoFila);
+        return filaActiva && validarFrontend(i.FRONTEND || i.DISPONIBLE);
+      });
+
+      if (!isOn('MODULO_HERO_CARRUSEL') || activeItems.length === 0) {
+        heroSection.classList.add('hidden');
+        return;
+      }
+      
+      heroSection.classList.remove('hidden');
+
+      let idx = 0;
+      function setSlide(index) {
+        if (!activeItems[index]) return;
+
+        const item = activeItems[index];
+        const img = safeImg(item.IMAGEN_URL);
+        const titulo = safeText(item.TEXTO_TITULO || '');
+        const subtitulo = safeText(item.TEXTO_SUBTITULO || '');
+
+        if (!img) { heroContainer.innerHTML = '<p class="text-gray-400 text-sm">Imagen no disponible</p>'; return; }
+
+        const urlWeb = sanitizeUrl(item.URL_WEB || '');
+        const abrirEnRaw = String(item.ABRIR_EN || 'BLANK').trim().toUpperCase();
+        const abrirEn = abrirEnRaw === 'SELF' ? '_self' : '_blank';
+        const relAttr = abrirEn === '_blank' ? 'rel="noopener noreferrer"' : '';
+
+        const tipoAspecto = String(item.TIPO_ASPECTO || 'BANNER').trim().toUpperCase();
+
+        let mediaClass = 'absolute inset-0 w-full h-full object-cover';
+        let innerWrapClass = 'relative w-full h-full min-h-[220px] sm:min-h-[260px] animate-fadeIn';
+
+        if (tipoAspecto === 'CUADRADO') {
+          mediaClass = 'absolute inset-0 w-full h-full object-contain';
+          innerWrapClass = 'relative w-full h-full min-h-[220px] sm:min-h-[260px] animate-fadeIn bg-gray-100 dark:bg-black/30';
+        } else if (tipoAspecto === 'VERTICAL') {
+          mediaClass = 'absolute inset-0 w-full h-full object-contain';
+          innerWrapClass = 'relative w-full h-full min-h-[220px] sm:min-h-[260px] animate-fadeIn bg-gray-100 dark:bg-black/30';
+        } else if (tipoAspecto === 'AUTO') {
+          mediaClass = 'absolute inset-0 w-full h-full object-contain';
+        }
+
+        const contentHTML = `
+          <div class="${innerWrapClass}">
+            <img src="${img}" alt="${titulo}" class="${mediaClass} transition-transform duration-300 group-hover:scale-[1.02]" fetchpriority="high" decoding="async" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent pointer-events-none"></div>
+            <div class="absolute inset-x-0 bottom-0 p-5 sm:p-8 text-white pointer-events-none">
+              <span class="inline-block px-2 py-1 bg-hc-neon text-hc-dark text-[10px] font-extrabold uppercase tracking-widest rounded mb-1 shadow-sm">Destacado</span>
+              <h3 class="text-2xl sm:text-4xl font-black leading-tight drop-shadow">${titulo}</h3>
+              ${subtitulo ? `<p class="text-sm sm:text-base mt-2 text-white/90 font-medium max-w-xl drop-shadow">${subtitulo}</p>` : ''}
+            </div>
+          </div>
+        `;
+
+        heroContainer.innerHTML = urlWeb
+          ? `
+            <a href="${urlWeb}" target="${abrirEn}" ${relAttr} class="block w-full h-full cursor-pointer group" aria-label="${titulo || 'Abrir enlace del hero'}">
+              ${contentHTML}
+            </a>
+          `
+          : contentHTML;
+
+        const c = document.getElementById('heroCounter');
+        if (c) c.textContent = `${index + 1} / ${activeItems.length}`;
+      }
+      setSlide(idx);
+
+      if (activeItems.length > 1) {
+        state.heroIntervalId = setInterval(() => { idx = (idx + 1) % activeItems.length; setSlide(idx); }, 6000);
+      }
+    }
+
+    function setupFunnelListeners() {
+      if (funnelListenersReady) return;
+      funnelListenersReady = true;
+
+      const inputBusqueda = document.getElementById('inputBusqueda');
+      const btnRefrescar = document.getElementById('btnRefrescar');
+      const btnLimpiar = document.getElementById('btnLimpiarFiltros');
+
+      const handleRadioFilter = (stateKey, buttonVal, selectorClass) => {
+        const same = funnelState[stateKey] === buttonVal;
+
+        funnelState[stateKey] = same ? '' : buttonVal;
+
+        document.querySelectorAll(selectorClass).forEach(btn => {
+          if (btn.dataset.val === funnelState[stateKey]) {
+            btn.classList.add('active');
+          } else {
+            btn.classList.remove('active');
+          }
+        });
+
+        aplicarFiltros();
+      };
+
+      document.querySelectorAll('.funnel-btn').forEach(btn => {
+        btn.addEventListener('click', () => handleRadioFilter('objetivo', btn.dataset.val, '.funnel-btn'));
+      });
+
+      document.querySelectorAll('.pill-nivel').forEach(btn => {
+        btn.addEventListener('click', () => handleRadioFilter('nivel', btn.dataset.val, '.pill-nivel'));
+      });
+
+      document.querySelectorAll('.pill-uso').forEach(btn => {
+        btn.addEventListener('click', () => handleRadioFilter('uso', btn.dataset.val, '.pill-uso'));
+      });
+
+      document.querySelectorAll('.tag-filtro').forEach(btn => {
+        btn.addEventListener('click', () => handleRadioFilter('tag', btn.dataset.val, '.tag-filtro'));
+      });
+
+      let searchDebounceTimer;
+      if (inputBusqueda) {
+        inputBusqueda.addEventListener('input', (e) => {
+          const value = e.target.value;
+          clearTimeout(searchDebounceTimer);
+          searchDebounceTimer = setTimeout(() => {
+            funnelState.busqueda = value;
+            aplicarFiltros();
+          }, 180);
+        });
+      }
+
+      if (btnRefrescar) {
+        btnRefrescar.addEventListener('click', () => {
+          sessionStorage.removeItem(CACHE_KEY);
+          sessionStorage.removeItem(CACHE_EXTRA_KEY);
+          bootCatalogo();
+        });
+      }
+
+      if (btnLimpiar) {
+        btnLimpiar.addEventListener('click', () => {
+          funnelState.objetivo = '';
+          funnelState.nivel = '';
+          funnelState.uso = '';
+          funnelState.tag = '';
+          funnelState.busqueda = '';
+          
+          if (inputBusqueda) inputBusqueda.value = '';
+          document.querySelectorAll('.funnel-btn, .pill-btn, .tag-btn').forEach(b => b.classList.remove('active'));
+          
+          aplicarFiltros();
+        });
+      }
+    }
+
+    function getCombosActivos() {
+      return (state.combos || [])
+        .filter(c => String(c.ACTIVO || '').toUpperCase() === 'SI')
+        .filter(c => String(c.NOMBRE_COMBO || c.NOMBRE || '').trim() !== '')
+        .map(c => ({
+          ...c,
+          objetivoComboNormalizado: normalizeObjetivoSheet(c.OBJETIVO_COMBO || ''),
+          nivelComboNormalizado: String(c.TIPO_CLIENTE || '').trim().toUpperCase(),
+          usoComboNormalizado: normalizeText(c.CATEGORIA_COMBO || ''),
+          stockComboVisibleNum: Number(c.STOCK_COMBO_VISIBLE || 0)
+        }));
+    }
+
+    function aplicarFiltros() {
+      const currentSignature = JSON.stringify({
+        objetivo: funnelState.objetivo,
+        nivel: funnelState.nivel,
+        uso: funnelState.uso,
+        tag: funnelState.tag,
+        busqueda: funnelState.busqueda
+      });
+
+      if (state.lastFilterSignature === currentSignature) return;
+      state.lastFilterSignature = currentSignature;
+
+      const selected = normalizeObjetivoSheet(funnelState.objetivo);
+      const nivelSeleccionado = String(funnelState.nivel || '').trim().toUpperCase();
+      const usoSeleccionado = normalizeText(funnelState.uso || '');
+      const filtro = String(funnelState.tag || '').trim().toUpperCase();
+      const q = normalizeText(funnelState.busqueda || '');
+
+      const secSuple = document.getElementById('sectionSuplementos');
+      const secCombo = document.getElementById('sectionCombos');
+      const txtRes = document.getElementById('textoResultados');
+
+      let filteredProductos = [...state.catalogoFull];
+      let filteredCombos = getCombosActivos();
+
+      // FILTROS PRODUCTOS
+      if (selected) {
+        filteredProductos = filteredProductos.filter(p => normalizeObjetivoSheet(p.objetivo) === selected);
+        filteredCombos = filteredCombos.filter(c => c.objetivoComboNormalizado === selected);
+      }
+
+      if (nivelSeleccionado) {
+        filteredProductos = filteredProductos.filter(p => {
+          const nivel = String(p.NIVEL || '').trim().toUpperCase();
+          return nivel === nivelSeleccionado || nivel === 'TODOS LOS NIVELES';
+        });
+
+        filteredCombos = filteredCombos.filter(c => {
+          const nivel = String(c.nivelComboNormalizado || '').trim().toUpperCase();
+          return nivel === nivelSeleccionado || nivel === 'TODOS LOS NIVELES';
+        });
+      }
+
+      if (usoSeleccionado) {
+        filteredProductos = filteredProductos.filter(p =>
+          normalizeText(p.USO || p.uso || '').includes(usoSeleccionado)
+        );
+      }
+
+      if (filtro === 'OFERTAS') {
+        filteredProductos = filteredProductos.filter(p => p.esOferta === true);
+      }
+
+      if (filtro === 'RECOMENDADOS') {
+        filteredProductos = filteredProductos.filter(p =>
+          String(p.etiqueta || '').toUpperCase().includes('RECOMENDADO') ||
+          String(p.etiqueta || '').toUpperCase().includes('MAS VENDIDO')
+        );
+      }
+
+      if (filtro === 'URGENCIA') {
+        filteredProductos = filteredProductos.filter(p =>
+          Number(p.stockVisible || 0) > 0 && Number(p.stockVisible || 0) <= 10
+        );
+
+        filteredCombos = filteredCombos.filter(c =>
+          Number(c.stockComboVisibleNum || 0) > 0 && Number(c.stockComboVisibleNum || 0) <= 10
+        );
+      }
+
+      if (q) {
+        filteredProductos = filteredProductos.filter(p => {
+          return [
+            p.nombre,
+            p.marca,
+            p.categoria,
+            p.subcategoria,
+            p.categoriaNombre,
+            p.categoriaSlug,
+            p.objetivo,
+            p.descripcion_corta,
+            p.beneficio,
+            p.USO,
+            p.uso,
+            p.etiqueta,
+            p.TIPO_CLIENTE,
+            p.NIVEL
+          ].some(v => fuzzyIncludes(v, q));
+        });
+
+        filteredCombos = filteredCombos.filter(c => {
+          return [
+            c.NOMBRE_COMBO,
+            c.DESCRIPCION_CORTA,
+            c.DESCRIPCION_LARGA,
+            c.CATEGORIA_COMBO,
+            c.OBJETIVO_COMBO,
+            c.TIPO_CLIENTE,
+            c.NOMBRE_PRODUCTO_1,
+            c.NOMBRE_PRODUCTO_2,
+            c.NOMBRE_PRODUCTO_3,
+            c.NOMBRE_PRODUCTO_4
+          ].some(v => fuzzyIncludes(v, q));
+        });
+      }
+
+      filteredProductos.sort((a, b) => {
+        if (a.esOferta && !b.esOferta) return -1;
+        if (!a.esOferta && b.esOferta) return 1;
+        return cleanPriceLocal(a.precio) - cleanPriceLocal(b.precio);
+      });
+
+      filteredCombos.sort((a, b) => {
+        return cleanPriceLocal(a.PRECIO_COMBO || 0) - cleanPriceLocal(b.PRECIO_COMBO || 0);
+      });
+
+      // SI EL TAG ES COMBOS, SOLO MOSTRAMOS COMBOS
+      if (filtro === 'COMBOS') {
+        state.catalogoFiltrado = [];
+        state.currentPage = 1;
+
+        if (secSuple) secSuple.classList.add('hidden');
+        if (secCombo) secCombo.classList.remove('hidden');
+
+        renderCombos(filteredCombos);
+
+        if (txtRes) {
+          txtRes.textContent = filteredCombos.length
+            ? `${filteredCombos.length} combos VIP recomendados`
+            : 'No encontramos stacks con esos requerimientos.';
+        }
+        return;
+      }
+
+      // CASO NORMAL
+      state.catalogoFiltrado = filteredProductos;
+      state.currentPage = 1;
+
+      if (secSuple) secSuple.classList.remove('hidden');
+
+      if (secCombo) {
+        if (isOn('MODULO_COMBOS_PRO') && filteredCombos.length > 0 && !q && filtro !== 'OFERTAS') {
+          secCombo.classList.remove('hidden');
+          renderCombos(filteredCombos);
+        } else {
+          secCombo.classList.add('hidden');
+          renderCombos([]);
+        }
+      }
+
+      renderSuplementos();
+
+      if (txtRes) {
+        if (filteredProductos.length) {
+          txtRes.textContent = `${filteredProductos.length} productos ideales para ti`;
+        } else {
+          const filtrosActivos = [
+            selected ? 'objetivo' : '',
+            nivelSeleccionado ? 'nivel' : '',
+            usoSeleccionado ? 'uso' : '',
+            filtro ? 'etiqueta' : '',
+            q ? 'búsqueda' : ''
+          ].filter(Boolean);
+
+          txtRes.textContent = filtrosActivos.length
+            ? 'Ajusta tu búsqueda. No encontramos suplementos con esos filtros exactos.'
+            : 'Sin resultados.';
+        }
+      }
+    }
+
+    function renderSuplementos() {
+      const grid = document.getElementById('gridSuplementos');
+      const contador = document.getElementById('contadorSuplementos');
+
+      grid.innerHTML = '';
+      const start = 0;
+      const end = state.currentPage * state.pageSize;
+      const lista = state.catalogoFiltrado.slice(start, end);
+
+      if (contador) contador.textContent = `${state.catalogoFiltrado.length} encontrados`;
+
+      if (!lista.length) {
+        grid.innerHTML = `<div class="col-span-full text-center py-16 px-4 bg-gray-50 dark:bg-white/5 rounded-3xl border border-dashed border-gray-300 dark:border-white/10">
+          <span class="text-4xl mb-4 block">🔍</span>
+          <h3 class="text-lg font-black text-gray-900 dark:text-white">No encontramos un match exacto</h3>
+          <p class="text-sm text-gray-500 mt-2 max-w-md mx-auto">
+            Prueba quitando uno de los filtros o usa una búsqueda más amplia para descubrir más opciones del catálogo.
+          </p>
+          <button onclick="document.getElementById('btnLimpiarFiltros')?.click()" class="mt-5 px-5 py-2.5 rounded-full bg-hc-neon text-hc-dark text-sm font-black shadow-sm hover:scale-[1.02] transition active:scale-95">
+            Limpiar filtros
+          </button>
+        </div>`;
+        removeCargarMasButton();
+        return;
+      }
+
+      const fragment = document.createDocumentFragment();
+
+      lista.forEach((p, index) => {
+        const card = document.createElement('article');
+        card.className = 'group relative bg-white dark:bg-black/40 border border-gray-200 dark:border-white/10 rounded-3xl overflow-hidden hover:shadow-card-hover hover:border-hc-neon dark:hover:border-hc-neon/50 transition-all duration-300 flex flex-col hover:-translate-y-1.5 h-auto shadow-card';
+
+        const nombre = safeText(p.nombre);
+        const img = safeImg(p.imagen);
+        const hook = safeText(getHookProducto(p));
+        const subhook = safeText(getSubhookProducto(p));
+        const objetivoTag = safeText(getTagObjetivo(p));
+
+        const tiers = getPriceTiersProducto(p);
+        const publico = tiers.base;
+        const mayorista = tiers.mayorista;
+        const distribuidor = tiers.distribuidor;
+        const entrenador = tiers.entrenador;
+        const ganancia = Math.max(0, publico - mayorista);
+        const isMayoristaActivo = state.isMayorista && mayorista > 0;
+        const activePrice = isMayoristaActivo ? mayorista : publico;
+
+        const isAboveFold = index < 8;
+        const imgLoading = isAboveFold ? 'eager' : 'lazy';
+        const imgFetchPriority = isAboveFold ? 'high' : 'auto';
+
+        let htmlPrecio = '';
+        if (isMayoristaActivo) {
+          htmlPrecio = `
+            <div class="rounded-2xl bg-slate-50 dark:bg-white/5 border border-gray-200 dark:border-white/10 p-3 space-y-2 mt-auto">
+              ${distribuidor > 0 ? `
+                <div class="flex items-center justify-between text-[11px]">
+                  <span class="text-gray-600 dark:text-gray-400 font-bold">Distribuidor</span>
+                  <span class="font-bold text-gray-800 dark:text-gray-200">${renderPrecioElite(distribuidor)}</span>
+                </div>
+              ` : ''}
+
+              <div class="flex items-center justify-between text-[12px] border-y border-hc-purple/20 dark:border-hc-neon/20 py-2">
+                <span class="text-hc-purple dark:text-hc-neon font-black uppercase tracking-wide">Elite</span>
+                <span class="font-black text-hc-purple dark:text-hc-neon">${renderPrecioElite(mayorista)}</span>
+              </div>
+
+              ${entrenador > 0 ? `
+                <div class="flex items-center justify-between text-[11px]">
+                  <span class="text-gray-600 dark:text-gray-400 font-bold">Entrenador</span>
+                  <span class="font-bold text-gray-800 dark:text-gray-200">${renderPrecioElite(entrenador)}</span>
+                </div>
+              ` : ''}
+
+              <div class="flex items-center justify-between text-[11px] pt-1 border-t border-gray-200 dark:border-white/10">
+                <span class="text-gray-600 dark:text-gray-400 font-bold">Precio base</span>
+                <span class="font-bold text-gray-700 dark:text-gray-300">${renderPrecioElite(publico)}</span>
+              </div>
+            </div>
+          `;
+        } else {
+          htmlPrecio = `
+            <div class="flex flex-col mt-auto pt-2 border-t border-gray-100 dark:border-white/10">
+              <span class="text-[10px] text-gray-600 dark:text-gray-400 font-bold uppercase tracking-wide">${subhook}</span>
+              <span class="text-xl sm:text-2xl font-black text-gray-900 dark:text-hc-neon leading-none mt-0.5">${renderPrecioElite(activePrice)}</span>
+            </div>
+          `;
+        }
+
+        let htmlBadgesTop = '';
+        if (p.destacado === 'SI') {
+          htmlBadgesTop += `<span class="inline-flex items-center gap-1 bg-yellow-400 text-black text-[9px] font-black px-2.5 py-1 rounded-md uppercase tracking-wider shadow-sm">🔥 Top</span>`;
+        } else if (p.etiqueta) {
+          htmlBadgesTop += `<span class="inline-flex items-center gap-1 bg-hc-purple text-white text-[9px] font-black px-2.5 py-1 rounded-md uppercase tracking-wider shadow-sm">✨ ${safeText(p.etiqueta)}</span>`;
+        }
+
+        if (p.stockVisible > 0 && p.stockVisible <= 10) {
+          htmlBadgesTop += `<span class="inline-flex items-center gap-1 bg-red-500 text-white text-[9px] font-black px-2.5 py-1 rounded-md uppercase tracking-wider shadow-sm animate-pulse">⚠️ ¡Últimas ${p.stockVisible}!</span>`;
+        } else if (p.mensajeStock) {
+          htmlBadgesTop += `<span class="inline-flex items-center gap-1 bg-orange-500 text-white text-[9px] font-black px-2.5 py-1 rounded-md uppercase tracking-wider shadow-sm">🔥 ${safeText(p.mensajeStock)}</span>`;
+        }
+
+        card.innerHTML = `
+          <div class="relative">
+            ${htmlBadgesTop ? `
+              <div class="px-3 pt-3 flex flex-wrap gap-1.5">
+                ${htmlBadgesTop}
+              </div>
+            ` : ''}
+
+            <button class="clickable-area block w-full text-left">
+              <div class="aspect-[4/4] bg-gray-50 dark:bg-black/30 border-b border-gray-100 dark:border-white/5 flex items-center justify-center p-5 relative overflow-hidden">
+                <div class="absolute inset-0 skeleton-pulse opacity-60 img-skeleton transition-opacity duration-300"></div>
+                <img 
+                  src="${img}" 
+                  alt="${nombre}" 
+                  loading="${imgLoading}" 
+                  fetchpriority="${imgFetchPriority}" 
+                  decoding="async"
+                  onload="this.classList.add('loaded'); this.previousElementSibling?.classList.add('opacity-0')"
+                  class="catalog-img relative z-10 max-h-full max-w-full object-contain transition-transform duration-300 group-hover:scale-105 mix-blend-multiply dark:mix-blend-normal drop-shadow-sm" 
+                />
+              </div>
+            </button>
+          </div>
+
+          <div class="p-4 flex flex-col gap-3 flex-1 h-full">
+            <p class="text-[10px] uppercase tracking-[0.16em] text-hc-purple dark:text-hc-neon font-black line-clamp-1">
+              ${safeText(p.marca || p.categoriaNombre || 'HC Fitness')}
+            </p>
+
+            <h3 class="text-sm sm:text-base font-black text-gray-900 dark:text-white leading-tight line-clamp-2 min-h-[2.5rem]">
+              ${nombre}
+            </h3>
+
+            <div class="flex flex-wrap gap-2">
+              <span class="inline-flex items-center gap-1 bg-gray-100 dark:bg-white/5 text-gray-800 dark:text-gray-100 text-[10px] font-black px-2.5 py-1 rounded-md uppercase tracking-wider border border-gray-200 dark:border-white/10">
+                ${objetivoTag}
+              </span>
+            </div>
+
+            <p class="text-[11px] sm:text-xs font-bold text-gray-800 dark:text-gray-300 leading-snug line-clamp-1 min-h-[1rem]">
+              ${hook}
+            </p>
+
+            <div class="mt-auto pt-1">
+              ${htmlPrecio}
+            </div>
+
+            <div class="mt-2 flex items-center gap-2 pt-2 pb-1">
+              <button class="btn-open flex-1 min-w-0 px-3 py-2.5 sm:py-3 rounded-xl bg-gray-900 dark:bg-white text-white dark:text-black text-[12px] sm:text-sm font-black hover:scale-[1.02] transition truncate flex items-center justify-center gap-2 active:scale-95" aria-label="Ver detalle del producto" title="Ver detalle">
+                <span class="sm:hidden text-base leading-none">👁️</span>
+                <span class="hidden sm:inline">Análisis</span>
+              </button>
+              <button class="btn-add shrink-0 px-3.5 sm:px-4 py-2.5 sm:py-3 rounded-xl bg-hc-neon text-hc-dark text-[12px] sm:text-sm font-black hover:scale-[1.02] transition shadow-md active:scale-95">
+                Añadir
+              </button>
+            </div>
+          </div>
+        `;
+
+        const openDetalle = () => abrirDetalleProducto(p.slug);
+        const addCart = (e) => {
+          e.stopPropagation();
+          if (p.variantes && p.variantes.length > 0) {
+            abrirDetalleProducto(p.slug);
+          } else {
+            agregarAlCarrito({
+              tipo: 'PRODUCTO',
+              id: p.id,
+              slug: p.slug,
+              nombre: p.nombre,
+              imagen: p.imagen,
+              precio: activePrice,
+              precioBase: publico
+            });
+            mostrarToastBasico('Producto asegurado. Te orientamos por WhatsApp en un momento.');
+          }
+        };
+
+        card.querySelector('.clickable-area').addEventListener('click', openDetalle);
+        card.querySelector('.btn-open').addEventListener('click', openDetalle);
+        card.querySelector('.btn-add').addEventListener('click', addCart);
+
+        fragment.appendChild(card);
+      });
+      
+      grid.appendChild(fragment);
+      renderCargarMasButton();
+    }
+
+    function renderCargarMasButton() {
+      const parent = document.getElementById('sectionSuplementos');
+      let btn = document.getElementById('btnCargarMas');
+      const total = state.catalogoFiltrado.length;
+      const mostrados = state.currentPage * state.pageSize;
+
+      if (mostrados >= total) {
+        if (btn) btn.remove();
+        return;
+      }
+      if (!btn) {
+        btn = document.createElement('button');
+        btn.id = 'btnCargarMas';
+        btn.className = 'block mx-auto mt-6 px-6 py-3 rounded-full border border-gray-300 dark:border-white/10 bg-white dark:bg-white/5 text-gray-900 dark:text-white text-xs sm:text-sm font-black hover:bg-gray-50 dark:hover:bg-white/10 transition shadow-md active:scale-95';
+        btn.textContent = 'Cargar más arsenal';
+        
+        btn.addEventListener('click', () => { 
+          btn.disabled = true;
+          btn.textContent = 'Cargando...';
+
+          requestAnimationFrame(() => {
+            state.currentPage++; 
+            renderSuplementos(); 
+          });
+        });
+        
+        parent.appendChild(btn);
+      }
+    }
+
+    function removeCargarMasButton() {
+      const btn = document.getElementById('btnCargarMas');
+      if (btn) btn.remove();
+    }
+
+    function renderCombos(lista) {
+      const grid = document.getElementById('gridCombos');
+      const contador = document.getElementById('contadorCombos');
+
+      const combosRender = (lista || []).filter(combo =>
+        String(combo.ACTIVO || '').toUpperCase() === 'SI' &&
+        String(combo.NOMBRE_COMBO || combo.NOMBRE || '').trim() !== ''
+      );
+
+      grid.innerHTML = '';
+      if (contador) contador.textContent = `${combosRender.length} armados VIP`;
+
+      if (!combosRender.length) {
+        grid.innerHTML = `<div class="col-span-full text-center py-6 text-gray-400 bg-gray-50 dark:bg-white/5 border border-dashed border-gray-200 dark:border-white/10 rounded-xl">No hay combos activos en este momento.</div>`;
+        return;
+      }
+
+      const fragment = document.createDocumentFragment();
+
+      combosRender.forEach(combo => {
+        const card = document.createElement('article');
+        card.className = 'group relative bg-white dark:bg-purple-900/10 border border-purple-100 dark:border-purple-500/30 rounded-2xl overflow-hidden hover:shadow-card-hover dark:hover:bg-purple-900/20 transition-all duration-300 flex flex-col hover:-translate-y-1 h-auto';
+        
+        const tiers = getPriceTiersCombo(combo);
+        const publico = tiers.base;
+        const distribuidor = tiers.distribuidor;
+        const mayorista = tiers.mayorista;
+        const entrenador = tiers.entrenador;
+        const isMayoristaActivo = state.isMayorista && mayorista > 0;
+        const activePrice = isMayoristaActivo ? mayorista : publico;
+        const ganancia = Math.max(0, publico - mayorista);
+
+        let htmlPrecio = '';
+        if (isMayoristaActivo) {
+          htmlPrecio = `
+            <div class="rounded-xl bg-purple-50 dark:bg-white/5 border border-purple-100 dark:border-white/10 p-2 space-y-1.5 w-full">
+              ${distribuidor > 0 ? `
+                <div class="flex items-center justify-between text-[10px]">
+                  <span class="text-gray-600 dark:text-gray-400 font-bold">Distribuidor</span>
+                  <span class="font-bold text-gray-800 dark:text-gray-200">${renderPrecioElite(distribuidor)}</span>
+                </div>
+              ` : ''}
+
+              <div class="flex items-center justify-between text-[11px] border-y border-hc-purple/20 dark:border-hc-neon/20 py-1.5">
+                <span class="text-hc-purple dark:text-hc-neon font-black uppercase tracking-wide">Elite</span>
+                <span class="font-black text-hc-purple dark:text-hc-neon">${renderPrecioElite(mayorista)}</span>
+              </div>
+
+              ${entrenador > 0 ? `
+                <div class="flex items-center justify-between text-[10px]">
+                  <span class="text-gray-600 dark:text-gray-400 font-bold">Entrenador</span>
+                  <span class="font-bold text-gray-800 dark:text-gray-200">${renderPrecioElite(entrenador)}</span>
+                </div>
+              ` : ''}
+
+              <div class="flex items-center justify-between text-[10px] pt-1 border-t border-purple-200 dark:border-white/10">
+                <span class="text-gray-600 dark:text-gray-400 font-bold">Precio base</span>
+                <span class="font-bold text-gray-700 dark:text-gray-300">${renderPrecioElite(publico)}</span>
+              </div>
+            </div>
+          `;
+        } else {
+          htmlPrecio = `
+            <div class="flex flex-col">
+              <span class="text-[10px] text-gray-600 dark:text-gray-400 font-bold uppercase tracking-wide">Inversión Protocolo</span>
+              <span class="text-lg font-black text-gray-900 dark:text-hc-neon leading-none mt-0.5">${renderPrecioElite(activePrice)}</span>
+            </div>
+          `;
+        }
+
+        const nombre = safeText(combo.NOMBRE_COMBO || combo.NOMBRE);
+        const desc = safeText(combo.DESCRIPCION_CORTA);
+        const cat = safeText(combo.CATEGORIA_COMBO || combo.CATEGORIA || 'Protocolo VIP');
+        const img = safeImg(combo.IMAGEN_URL);
+
+        card.innerHTML = `
+          <div class="relative">
+            <button class="clickable-area block w-full text-left">
+              <div class="aspect-[4/4] bg-purple-50 dark:bg-black/30 border-b border-purple-100 dark:border-white/5 flex items-center justify-center p-4">
+                <img src="${img}" alt="${nombre}" loading="lazy" decoding="async" class="max-h-full max-w-full object-cover transition-transform duration-300 group-hover:scale-105 drop-shadow-sm" />
+              </div>
+            </button>
+          </div>
+
+          <div class="p-4 flex flex-col gap-3 flex-1 h-full">
+            <p class="text-[10px] uppercase tracking-[0.16em] text-hc-purple dark:text-hc-neon font-black line-clamp-1">
+              ${cat}
+            </p>
+
+            <h3 class="text-sm sm:text-base font-black text-gray-900 dark:text-white leading-tight line-clamp-2 min-h-[2.5rem]">
+              ${nombre}
+            </h3>
+
+            <p class="text-[11px] sm:text-xs font-bold text-gray-800 dark:text-gray-300 leading-snug line-clamp-1 min-h-[1rem]">
+              ${desc || 'Diseñado para hiper-resultados'}
+            </p>
+
+            <div class="mt-auto pt-1">
+              ${htmlPrecio}
+            </div>
+
+            <div class="mt-2 flex items-center gap-2 pt-2 pb-1">
+              <button class="btn-open flex-1 min-w-0 px-3 py-2.5 sm:py-3 rounded-xl bg-gray-900 dark:bg-white text-white dark:text-black text-[12px] sm:text-sm font-black hover:scale-[1.02] transition truncate flex items-center justify-center gap-2 active:scale-95" aria-label="Ver detalle del combo" title="Ver detalle del combo">
+                <span class="sm:hidden text-base leading-none">👁️</span>
+                <span class="hidden sm:inline">Análisis</span>
+              </button>
+
+              <button class="btn-add shrink-0 px-3.5 sm:px-4 py-2.5 sm:py-3 rounded-xl bg-hc-neon text-hc-dark text-[12px] sm:text-sm font-black hover:scale-[1.02] transition shadow-md active:scale-95" title="Añadir combo">
+                Añadir
+              </button>
+            </div>
+          </div>
+        `;
+
+        const openDetalleCombo = () => abrirDetalleCombo(combo);
+
+        card.querySelector('.clickable-area').addEventListener('click', openDetalleCombo);
+        card.querySelector('.btn-open').addEventListener('click', openDetalleCombo);
+
+        card.querySelector('.btn-add').addEventListener('click', (e) => {
+          e.stopPropagation();
+          agregarAlCarrito({
+            tipo: 'COMBO',
+            id: combo.ID_COMBOS || combo.ID_COMBO,
+            slug: combo.SLUG_COMBO || combo.SLUG,
+            nombre,
+            imagen: combo.IMAGEN_URL,
+            precio: activePrice,
+            precioBase: publico
+          });
+          mostrarToastBasico('Stack de suplementación asegurado.');
+        });
+        fragment.appendChild(card);
+      });
+
+      grid.appendChild(fragment);
+    }
+
+    function getCrossByProducto(productoId) {
+      const cross = state.crossSellingData || [];
+
+      const fila = cross.find(c =>
+        String(c.ID_PRODUCTOS_CORE) === String(productoId) &&
+        String(c.ACTIVO).toUpperCase() === 'SI'
+      );
+
+      if (!fila) return { items: [], mensaje: '' };
+
+      const seen = new Set();
+
+      const ids = [
+        fila.PRODUCTO_SUGERIDO_ID,
+        fila.PRODUCTO_SUGERIDO_ID2,
+        fila.PRODUCTO_SUGERIDO_ID3
+      ]
+        .filter(Boolean)
+        .map(id => String(id))
+        .filter(id => id !== String(productoId))
+        .filter(id => {
+          if (seen.has(id)) return false;
+          seen.add(id);
+          return !!state.productoById[id];
+        });
+
+      return {
+        items: ids.map(id => state.productoById[id]).filter(Boolean),
+        mensaje: fila.MENSAJE_SUGERENCIA || 'Potencia esto y obtén resultados garantizados'
+      };
+    }
+
+    function getCrossReason(base, sugerido) {
+      const obj = getObjetivoLabel(base.objetivo).toLowerCase();
+
+      if (normalizeText(sugerido.categoriaNombre).includes('creatina')) {
+        return 'Multiplica tu fuerza y resistencia muscular';
+      }
+      if (normalizeText(sugerido.categoriaNombre).includes('prote')) {
+        return 'Protege tu tejido e impulsa la recuperación';
+      }
+      if (normalizeText(sugerido.categoriaNombre).includes('amino')) {
+        return 'Mantén un entorno anabólico constante';
+      }
+
+      return `La sinergia perfecta para tu meta`;
+    }
+
+    function renderCrossSelling(producto){
+      const wrap = document.getElementById('detalleProductoCrossWrap');
+      const inner = document.getElementById('detalleProductoCrossInner');
+
+      if(!wrap || !inner) return;
+
+      const { items: relacionados, mensaje } = getCrossByProducto(producto.id);
+
+      if(!relacionados.length){
+        wrap.classList.add('hidden');
+        return;
+      }
+
+      wrap.classList.remove('hidden');
+
+      let htmlContent = '';
+      
+      const textoMensaje = mensaje && mensaje.trim()
+        ? safeText(mensaje)
+        : 'Sinergia Pura: Combínalo con esto';
+
+      const textoFinal = textoMensaje.startsWith('🔥') ? textoMensaje : `🔥 ${textoMensaje}`;
+
+      htmlContent += `
+        <div class="mb-1">
+          <p class="text-xs font-bold text-hc-purple dark:text-hc-neon uppercase tracking-widest text-center sm:text-left">
+            ${textoFinal}
+          </p>
+        </div>
+      `;
+
+      htmlContent += relacionados.slice(0,3).map(p => {
+        const tiers = getPriceTiersProducto(p);
+        const basePrice = tiers.base;
+        const wholesalePrice = tiers.mayorista;
+        const activePrice = (state.isMayorista && wholesalePrice > 0) ? wholesalePrice : basePrice;
+
+        return `
+          <div class="border border-gray-200 dark:border-white/10 rounded-2xl p-3 flex gap-4 items-center bg-gray-50 dark:bg-black/40 hover:border-hc-neon dark:hover:border-hc-neon transition-colors cursor-pointer group" onclick="agregarDesdeCross('${p.id}')">
+
+            <div class="w-16 h-16 rounded-xl bg-white border border-gray-100 dark:border-transparent p-1 flex shrink-0 shadow-sm">
+              <img src="${safeImg(p.imagen)}" loading="lazy" decoding="async" class="w-full h-full object-contain"/>
+            </div>
+
+            <div class="flex-1 min-w-0">
+              <p class="text-xs font-bold text-gray-900 dark:text-white line-clamp-2 pr-2">
+                ${safeText(p.nombre)}
+              </p>
+              
+              <p class="text-[11px] text-gray-500 dark:text-gray-400 mt-1 leading-snug">
+                ${safeText(getCrossReason(producto, p))}
+              </p>
+
+              <p class="text-sm font-extrabold text-hc-purple dark:text-hc-neon mt-1">
+                ${renderPrecioElite(activePrice)}
+              </p>
+            </div>
+
+            <button class="w-10 h-10 flex items-center justify-center rounded-xl bg-gray-900 dark:bg-hc-neon text-white dark:text-black font-black group-hover:scale-110 transition transform shadow-md shrink-0 mr-1 active:scale-95">
+              ➕
+            </button>
+
+          </div>
+        `;
+      }).join('');
+
+      htmlContent += `
+        <button onclick="agregarComboCross('${producto.id}')"
+          class="w-full mt-2 py-4 rounded-xl bg-purple-50 dark:bg-hc-purple/20 text-hc-purple dark:text-purple-300 font-bold text-sm hover:bg-purple-100 dark:hover:bg-hc-purple/40 border border-purple-200 dark:border-hc-purple/30 transition shadow-sm active:scale-95">
+          ⚡ Llevar Protocolo Completo
+        </button>
+      `;
+
+      inner.innerHTML = htmlContent;
+    }
+
+    window.agregarDesdeCross = function(id) {
+      const producto = state.productoById[id];
+      if(!producto) return;
+
+      const tiers = getPriceTiersProducto(producto);
+      const basePrice = tiers.base;
+      const wholesalePrice = tiers.mayorista;
+      const activePrice = (state.isMayorista && wholesalePrice > 0) ? wholesalePrice : basePrice;
+
+      agregarAlCarrito({ 
+        tipo: 'PRODUCTO', 
+        id: producto.id, 
+        slug: producto.slug, 
+        nombre: producto.nombre, 
+        imagen: producto.imagen, 
+        precio: activePrice,
+        precioBase: basePrice 
+      });
+
+      mostrarToastBasico("Arsenal actualizado. Sinergia asegurada.");
+    };
+
+    window.agregarComboCross = function(id) {
+      const base = state.productoById[id];
+      const { items: relacionados } = getCrossByProducto(id);
+
+      if(!base) return;
+
+      const tiers = getPriceTiersProducto(base);
+      const basePrice = tiers.base;
+      const wholesalePrice = tiers.mayorista;
+      const activePriceBase = (state.isMayorista && wholesalePrice > 0) ? wholesalePrice : basePrice;
+
+      agregarAlCarrito({ 
+        tipo: 'PRODUCTO', 
+        id: base.id, 
+        slug: base.slug, 
+        nombre: base.nombre, 
+        imagen: base.imagen, 
+        precio: activePriceBase,
+        precioBase: basePrice 
+      });
+
+      relacionados.slice(0,3).forEach(p => {
+        const pTiers = getPriceTiersProducto(p);
+        const pBasePrice = pTiers.base;
+        const pWholesalePrice = pTiers.mayorista;
+        const pActivePrice = (state.isMayorista && pWholesalePrice > 0) ? pWholesalePrice : pBasePrice;
+
+        agregarAlCarrito({ 
+          tipo: 'PRODUCTO', 
+          id: p.id, 
+          slug: p.slug, 
+          nombre: p.nombre, 
+          imagen: p.imagen, 
+          precio: pActivePrice,
+          precioBase: pBasePrice 
+        });
+      });
+
+      mostrarToastBasico("Protocolo VIP armado y enviado a tu pedido.");
+      cerrarDetalleProducto(); 
+    };
+
+    // --- DEPRECATED: MODAL SECUNDARIO DE VARIANTES ---
+    // Se desactiva ya que la selección ahora es inline en el detalle del producto
+    /*
+    let productoVarianteActual = null;
+    let varianteSeleccionada = null;
+    */
+    let varianteSeleccionadaDetalle = null;
+
+    async function hydrateProductoDesdeSlug(slug, force = false) {
+      const slugKey = String(slug || '').toLowerCase().trim();
+      if (!slugKey) return null;
+
+      const existingCore = state.productoBySlug[slugKey];
+      const existingDet = (state.detalleData || []).find(d => String(d.ID_PRODUCTOS_CORE) === String(existingCore?.id));
+      if (!force && existingCore && existingDet) {
+        return { core: existingCore, det: existingDet };
+      }
+
+      const data = await fetchJSON(`${API_BASE}?action=producto&slug=${encodeURIComponent(slugKey)}`);
+      const prod = data?.producto || null;
+      const det = data?.detalle || null;
+      const cross = data?.cross || null;
+
+      if (!prod) return null;
+
+      const normalized = {
+        ...prod,
+        id: prod.id || prod.ID_PRODUCTOS_CORE,
+        nombre: prod.nombre || prod.NOMBRE || '',
+        slug: (prod.slug || prod.SLUG || slugKey).toLowerCase(),
+        marca: prod.marca || prod.MARCA || 'Sin Marca',
+        imagen: prod.imagen || prod.IMAGEN_PRINCIPAL_URL || '',
+        categoria: prod.CATEGORIA || prod.categoria || '',
+        subcategoria: prod.SUBCATEGORIA || prod.subcategoria || '',
+        categoriaNombre: prod.categoriaNombre || prod.CATEGORIA || 'General',
+        categoriaSlug: prod.categoriaSlug || 'general',
+        objetivo: normalizeObjetivoSheet(prod.objetivo || ''),
+        tipoCliente: normalizeText(prod.TIPO_CLIENTE || ''),
+        NIVEL: String(prod.NIVEL || prod.TIPO_CLIENTE || '').trim().toUpperCase(),
+        uso: normalizeText(prod.USO || ''),
+        USO: prod.USO || '',
+        beneficio: prod.BENEFICIO_PRINCIPAL || '',
+        etiqueta: prod.etiqueta || prod.ETIQUETA || '',
+        esOferta:
+          prod.esOferta === true ||
+          String(prod.ETIQUETA || '').toUpperCase() === 'OFERTA' ||
+          normalizeText(prod.ETIQUETA || '').includes('oferta'),
+        destacado: String(prod.DESTACADO || '').toUpperCase(),
+        stockVisible: Number(prod.STOCK_VISIBLE) || 0,
+        mensajeStock: prod.MENSAJE_STOCK || '',
+        precio: prod.precio || prod.PRECIO_BASE_COP || 0,
+        descripcion_corta: prod.DESCRIPCION_CORTA || '',
+        variantes: Array.isArray(prod.variantes) ? prod.variantes : []
+      };
+
+      state.productoBySlug[normalized.slug] = normalized;
+      state.productoById[String(normalized.id)] = normalized;
+
+      const existsInCatalog = state.catalogoFull.some(p => String(p.id) === String(normalized.id));
+      if (!existsInCatalog) {
+        state.catalogoFull.push(normalized);
+      }
+
+      if (det) {
+        const idx = state.detalleData.findIndex(d => String(d.ID_PRODUCTOS_CORE) === String(normalized.id));
+        if (idx >= 0) state.detalleData[idx] = det;
+        else state.detalleData.push(det);
+      }
+
+      if (cross) {
+        const idxCross = state.crossSellingData.findIndex(c => String(c.ID_PRODUCTOS_CORE) === String(normalized.id));
+        if (idxCross >= 0) state.crossSellingData[idxCross] = cross;
+        else state.crossSellingData.push(cross);
+      }
+
+      return { core: normalized, det: det || {} };
+    }
+
+    async function abrirDetalleProducto(slug, options = {}) {
+      if (!isOn('MODULO_PRODUCTO_DETALLE')) return;
+
+      const overlay = document.getElementById('detalleProductoOverlay');
+      const innerModal = document.getElementById('detalleModalInner');
+
+      overlay.classList.remove('hidden');
+      setTimeout(() => {
+        overlay.classList.remove('opacity-0');
+        if (innerModal) innerModal.classList.remove('translate-y-full');
+
+        const scrollContainer = overlay.querySelector('.overflow-y-auto');
+        if (scrollContainer) scrollContainer.scrollTo({ top: 0, behavior: 'auto' });
+      }, 10);
+
+      const slugKey = String(slug || '').toLowerCase().trim();
+
+      let hydrated = await hydrateProductoDesdeSlug(slugKey, false);
+      if (!hydrated) {
+        mostrarToastBasico('No pudimos cargar este producto.');
+        return;
+      }
+
+      const core = hydrated.core || {};
+      const det = hydrated.det || {};
+
+      state.productoDetalleActual = { core, det };
+      varianteSeleccionadaDetalle = null;
+
+      if (!options.fromUrl) {
+        const newUrl = buildProductoUrl(core.slug || slugKey);
+        if (window.location.pathname !== newUrl) {
+          try {
+            history.pushState({ slug: core.slug || slugKey }, '', newUrl);
+          } catch (error) {
+            console.warn("history.pushState no soportado en este entorno.", error);
+          }
+        }
+      }
+
+      document.getElementById('detalleProductoNombre').textContent = core.nombre || '';
+      document.getElementById('detalleProductoMarca').textContent = core.marca || '';
+      document.getElementById('detalleProductoImagen').src = safeImg(core.imagen) || '';
+
+      const badgeDestacado = document.getElementById('detalleProductoBadgeDestacado');
+      if (core.destacado === 'SI') badgeDestacado.classList.remove('hidden');
+      else badgeDestacado.classList.add('hidden');
+
+      const etiqContainer = document.getElementById('detalleProductoEtiquetas');
+      let htmlBadges = '';
+      if (core.etiqueta) {
+        htmlBadges += `<span class="inline-flex items-center gap-1 bg-hc-purple text-white text-[9px] sm:text-[10px] font-black px-2.5 py-1 rounded-md uppercase tracking-wider shadow-md truncate max-w-full">✨ ${safeText(core.etiqueta)}</span>`;
+      }
+      if (core.stockVisible > 0 && core.stockVisible <= 10) {
+        htmlBadges += `<span class="inline-flex items-center gap-1 bg-red-500 text-white text-[9px] sm:text-[10px] font-black px-2.5 py-1 rounded-md uppercase tracking-wider shadow-md animate-pulse truncate max-w-full">⚠️ ¡Últimas ${core.stockVisible}!</span>`;
+      } else if (core.mensajeStock) {
+        htmlBadges += `<span class="inline-flex items-center gap-1 bg-orange-500 text-white text-[9px] sm:text-[10px] font-black px-2.5 py-1 rounded-md uppercase tracking-wider shadow-md truncate max-w-full">🔥 ${safeText(core.mensajeStock)}</span>`;
+      }
+      etiqContainer.innerHTML = htmlBadges;
+
+      renderDetallePrecio(core);
+      renderDetalleContenido(core, det);
+      renderVariantesDetalle(core);
+      renderCrossSelling(core);
+    }
+
+    function renderDetallePrecio(core) {
+      const wrap = document.getElementById('detalleProductoPrecioWrap');
+      const btnPrecio = document.getElementById('btnDetallePrecioLabel');
+
+      const tiers = getPriceTiersProducto(core);
+      const publico = tiers.base;
+      const mayorista = tiers.mayorista;
+      const distribuidor = tiers.distribuidor;
+      const entrenador = tiers.entrenador;
+      const isMayoristaActivo = state.isMayorista && mayorista > 0;
+      const activePrice = isMayoristaActivo ? mayorista : publico;
+
+      if (isMayoristaActivo) {
+        wrap.innerHTML = `
+          <div class="space-y-2">
+            ${distribuidor > 0 ? `<div class="flex items-center justify-between text-xs"><span class="font-bold text-gray-500 dark:text-gray-400">Distribuidor</span><span class="font-bold">${renderPrecioElite(distribuidor)}</span></div>` : ''}
+            <div class="flex items-center justify-between py-2 border-y border-hc-purple/20 dark:border-hc-neon/20">
+              <span class="font-black text-hc-purple dark:text-hc-neon uppercase">Elite</span>
+              <span class="text-2xl font-black text-hc-purple dark:text-hc-neon">${renderPrecioElite(mayorista)}</span>
+            </div>
+            ${entrenador > 0 ? `<div class="flex items-center justify-between text-xs"><span class="font-bold text-gray-500 dark:text-gray-400">Entrenador</span><span class="font-bold">${renderPrecioElite(entrenador)}</span></div>` : ''}
+            <div class="flex items-center justify-between text-xs pt-1 border-t border-gray-200 dark:border-white/10">
+              <span class="font-bold text-gray-500 dark:text-gray-400">Precio base</span>
+              <span class="font-bold">${renderPrecioElite(publico)}</span>
+            </div>
+          </div>
+        `;
+      } else {
+        wrap.innerHTML = `
+          <div class="space-y-1">
+            <p class="text-[10px] text-gray-500 dark:text-gray-400 font-bold uppercase">Precio oficial</p>
+            <div class="text-2xl sm:text-3xl font-black text-gray-900 dark:text-hc-neon">${renderPrecioElite(publico)}</div>
+          </div>
+        `;
+      }
+
+      if (btnPrecio) btnPrecio.innerHTML = renderPrecioElite(activePrice);
+    }
+
+    function renderDetalleContenido(core, det) {
+      document.getElementById('detalleProductoBeneficioTop').textContent =
+        det.BENEFICIOS || core.beneficio || core.descripcion_corta || '';
+
+      document.getElementById('detalleProductoDescripcion').textContent =
+        det.DESCRIPCION_LARGA || core.descripcion_corta || '';
+
+      const badgeTipo = document.querySelector('#badgeTipoCliente .txt');
+      if (badgeTipo) badgeTipo.textContent = core.NIVEL || core.TIPO_CLIENTE || 'Todos los niveles';
+
+      const badgeUso = document.querySelector('#badgeUso .txt');
+      if (badgeUso) badgeUso.textContent = core.USO || 'Uso recomendado';
+
+      const modoWrap = document.getElementById('detalleProductoModoUsoWrap');
+      const modoTxt = document.getElementById('detalleProductoModoUso');
+      if (det.MODO_USO) {
+        modoTxt.textContent = det.MODO_USO;
+        modoWrap.classList.remove('hidden');
+      } else {
+        modoTxt.textContent = '';
+        modoWrap.classList.add('hidden');
+      }
+
+      const videoWrap = document.getElementById('detalleProductoVideoWrap');
+      const video = document.getElementById('detalleProductoVideo');
+      const videoId = extractYouTubeId(det.VIDEO_ID || '');
+      if (videoId) {
+        video.src = `https://www.youtube.com/embed/${videoId}`;
+        videoWrap.classList.remove('hidden');
+      } else {
+        video.src = '';
+        videoWrap.classList.add('hidden');
+      }
+
+      const infoWrap = document.getElementById('detalleProductoInfoNutricionalWrap');
+      const infoImg = document.getElementById('detalleProductoInfoNutricional');
+      const infoUrl = safeImg(det.IMAGEN_INGREDIENTES_URL || '');
+      if (infoUrl) {
+        infoImg.src = infoUrl;
+        infoWrap.classList.remove('hidden');
+      } else {
+        infoImg.src = '';
+        infoWrap.classList.add('hidden');
+      }
+    }
+
+    function renderVariantesDetalle(core) {
+      const variantesWrap = document.getElementById('detalleProductoVariantesWrap');
+      const variantesList = document.getElementById('detalleProductoVariantesList');
+
+      if (variantesWrap && variantesList) {
+        const variantes = Array.isArray(core.variantes) ? core.variantes : [];
+
+        if (variantes.length > 0) {
+          variantesWrap.classList.remove('hidden');
+
+          const basePrice = getPrecioPublicoProducto(core);
+          const wholesalePrice = getPrecioMayoristaProducto(core);
+
+          variantesList.innerHTML = variantes.map((v, index) => {
+            const nombreVar =
+              v.NOMBRE_VARIANTE ||
+              v.VALOR_VARIACION ||
+              v.SABOR ||
+              v.TAMANO ||
+              v.TAMAÑO ||
+              v.PRESENTACION ||
+              v.Nombre ||
+              `Opción ${index + 1}`;
+
+            const precioPublicoVar = cleanPriceLocal(v.PRECIO_COP_VARIANTE) || basePrice;
+            const precioMayoristaVar = cleanPriceLocal(v.PRECIO_MAYORISTA_VARIANTE) || wholesalePrice || basePrice;
+            const precioActivoVar = (state.isMayorista && precioMayoristaVar > 0) ? precioMayoristaVar : precioPublicoVar;
+
+            const stockRaw = (v.stock !== undefined && v.stock !== null && v.stock !== '')
+              ? v.stock
+              : (v.STOCK_ACTUAL !== undefined && v.STOCK_ACTUAL !== null && v.STOCK_ACTUAL !== '')
+                ? v.STOCK_ACTUAL
+                : null;
+
+            const stockVar = stockRaw === null ? null : Number(stockRaw);
+            const agotado = stockVar !== null && !isNaN(stockVar) && stockVar <= 0;
+
+            const varianteId = v.ID_VARIANTES_PRODUCTO || `${core.id}_${index + 1}`;
+
+            return `
+              <button
+                type="button"
+                class="detalle-variante-btn rounded-xl border border-gray-200 dark:border-white/10 bg-white dark:bg-white/5 p-3 text-left hover:border-hc-neon transition w-full active:scale-95 ${agotado ? 'opacity-60' : ''}"
+                data-variante-id="${safeText(varianteId)}"
+                data-variante-nombre="${safeText(nombreVar)}"
+                data-variante-precio="${precioActivoVar}"
+                data-variante-precio-base="${precioPublicoVar}"
+                data-variante-img="${safeImg(v.IMAGEN_URL || core.imagen)}"
+                ${agotado ? 'disabled' : ''}
+              >
+                <p class="text-sm font-bold text-gray-900 dark:text-white">${safeText(nombreVar)}</p>
+                <p class="text-sm font-black text-hc-purple dark:text-hc-neon mt-1">${renderPrecioElite(precioActivoVar)}</p>
+                <p class="text-[11px] text-gray-500 dark:text-gray-400 mt-1">
+                  ${
+                    agotado
+                      ? 'Agotado (Vuelve pronto)'
+                      : stockVar === null
+                        ? 'En Stock - Listo para enviar'
+                        : `Quedan: ${stockVar} unds`
+                  }
+                </p>
+                <p class="text-[11px] font-bold text-hc-purple dark:text-hc-neon mt-2">
+                  ${agotado ? 'Desactivado' : 'Toca para seleccionar'}
+                </p>
+              </button>
+            `;
+          }).join('');
+
+          variantesList.querySelectorAll('.detalle-variante-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+              if (btn.disabled) return;
+
+              variantesList.querySelectorAll('.detalle-variante-btn').forEach(b => {
+                b.classList.remove('border-hc-neon', 'ring-2', 'ring-hc-neon');
+              });
+
+              btn.classList.add('border-hc-neon', 'ring-2', 'ring-hc-neon');
+
+              varianteSeleccionadaDetalle = {
+                id: btn.dataset.varianteId,
+                nombre: `${core.nombre} - ${btn.dataset.varianteNombre}`,
+                precio: Number(btn.dataset.variantePrecio || 0),
+                precioBase: Number(btn.dataset.variantePrecioBase || 0),
+                imagen: btn.dataset.varianteImg || core.imagen
+              };
+
+              const btnDetallePrecioLabel = document.getElementById('btnDetallePrecioLabel');
+              if (btnDetallePrecioLabel) {
+                btnDetallePrecioLabel.innerHTML = renderPrecioElite(varianteSeleccionadaDetalle.precio);
+              }
+            });
+          });
+        } else {
+          variantesWrap.classList.add('hidden');
+          variantesList.innerHTML = '';
+        }
+      }
+    }
+
+    function cerrarDetalleProducto() {
+      const overlay = document.getElementById('detalleProductoOverlay');
+      const innerModal = document.getElementById('detalleModalInner');
+
+      overlay.classList.add('opacity-0');
+      if (innerModal) innerModal.classList.add('translate-y-full');
+
+      setTimeout(() => {
+        overlay.classList.add('hidden');
+        const iframe = document.getElementById('detalleProductoVideo');
+        if (iframe) iframe.src = '';
+      }, 300);
+
+      if (window.location.pathname.startsWith('/suplemento/')) {
+        try {
+          history.pushState({}, '', '/');
+        } catch (error) {
+          console.warn("history.pushState no soportado en este entorno.", error);
+        }
+      }
+    }
+
+    document.getElementById('btnCerrarDetalleProducto').addEventListener('click', cerrarDetalleProducto);
+    document.getElementById('btnDetalleAgregarCarrito').addEventListener('click', () => {
+      const cur = state.productoDetalleActual;
+      if (!cur || !cur.core) return;
+
+      const basePrice = getPrecioPublicoProducto(cur.core);
+      const wholesalePrice = getPrecioMayoristaProducto(cur.core);
+      const activePrice = (state.isMayorista && wholesalePrice > 0) ? wholesalePrice : basePrice;
+
+      if (varianteSeleccionadaDetalle) {
+        agregarAlCarrito({
+          tipo: 'PRODUCTO',
+          id: varianteSeleccionadaDetalle.id,
+          slug: cur.core.slug,
+          nombre: varianteSeleccionadaDetalle.nombre,
+          imagen: varianteSeleccionadaDetalle.imagen,
+          precio: varianteSeleccionadaDetalle.precio,
+          precioBase: varianteSeleccionadaDetalle.precioBase
+        });
+      } else {
+        agregarAlCarrito({
+          tipo: 'PRODUCTO',
+          id: cur.core.id,
+          slug: cur.core.slug,
+          nombre: cur.core.nombre,
+          imagen: cur.core.imagen,
+          precio: activePrice,
+          precioBase: basePrice
+        });
+      }
+
+      mostrarToastBasico('Producto asegurado. Habla con un experto al finalizar.');
+      cerrarDetalleProducto();
+    });
+
+    function abrirDetalleCombo(combo) {
+      const overlay = document.getElementById('detalleComboOverlay');
+      state.comboDetalleActual = combo;
+      overlay.classList.remove('hidden');
+      
+      setTimeout(() => {
+        overlay.classList.remove('opacity-0');
+
+        const scrollContainer = overlay.querySelector('.overflow-y-auto');
+        if (scrollContainer) scrollContainer.scrollTo({ top: 0, behavior: 'auto' });
+      }, 10);
+
+      const tiers = getPriceTiersCombo(combo);
+      const publico = tiers.base;
+      const distribuidor = tiers.distribuidor;
+      const mayorista = tiers.mayorista;
+      const entrenador = tiers.entrenador;
+      const isMayoristaActivo = state.isMayorista && mayorista > 0;
+      const activePrice = isMayoristaActivo ? mayorista : publico;
+
+      document.getElementById('detalleComboNombre').textContent = combo.NOMBRE_COMBO || combo.NOMBRE || '';
+      document.getElementById('detalleComboCategoria').textContent = combo.CATEGORIA_COMBO || combo.CATEGORIA || '';
+      
+      const contenedorPrecio = document.getElementById('detalleComboPrecio');
+      if (isMayoristaActivo) {
+        contenedorPrecio.innerHTML = `
+          ${distribuidor > 0 ? `
+            <div class="flex items-center justify-between text-[11px]">
+              <span class="text-purple-700 dark:text-gray-400 font-bold">Distribuidor</span>
+              <span class="font-bold text-gray-800 dark:text-gray-200">${renderPrecioElite(distribuidor)}</span>
+            </div>
+          ` : ''}
+
+          <div class="flex items-center justify-between text-[12px] border-y border-hc-purple/20 dark:border-hc-neon/20 py-2">
+            <span class="text-hc-purple dark:text-hc-neon font-black uppercase tracking-wide">Elite</span>
+            <span class="font-black text-hc-purple dark:text-hc-neon">${renderPrecioElite(mayorista)}</span>
+          </div>
+
+          ${entrenador > 0 ? `
+            <div class="flex items-center justify-between text-[11px]">
+              <span class="text-purple-700 dark:text-gray-400 font-bold">Entrenador</span>
+              <span class="font-bold text-gray-800 dark:text-gray-200">${renderPrecioElite(entrenador)}</span>
+            </div>
+          ` : ''}
+
+          <div class="flex items-center justify-between text-[11px] pt-1 border-t border-purple-200 dark:border-white/10 mt-1">
+            <span class="text-purple-700 dark:text-gray-400 font-bold">Precio base</span>
+            <span class="font-bold text-gray-700 dark:text-gray-300">${renderPrecioElite(publico)}</span>
+          </div>
+        `;
+      } else {
+        contenedorPrecio.innerHTML = `<span class="text-2xl font-extrabold text-gray-900 dark:text-hc-neon">${renderPrecioElite(activePrice)}</span>`;
+      }
+
+      document.getElementById('detalleComboImagen').src = safeImg(combo.IMAGEN_URL) || '';
+
+      const partes = [];
+      if (combo.DESCRIPCION_CORTA) partes.push(combo.DESCRIPCION_CORTA);
+      if (combo.DESCRIPCION_LARGA) partes.push(combo.DESCRIPCION_LARGA);
+      document.getElementById('detalleComboDescripcion').textContent = partes.join('\n\n');
+
+      document.getElementById('detalleComboIncluyeWrap').classList.toggle('hidden', !combo.INCLUYE);
+      document.getElementById('detalleComboIncluye').textContent = combo.INCLUYE || '';
+
+      const vid = extractYouTubeId(combo.VIDEO_ID);
+      document.getElementById('detalleComboVideoWrap').classList.toggle('hidden', !vid);
+      document.getElementById('detalleComboVideo').src = vid ? `https://www.youtube.com/embed/${vid}?rel=0&autoplay=0` : '';
+
+      const btn = document.getElementById('btnDetalleComboAgregarCarrito');
+      if (btn) {
+        btn.innerHTML = `
+          <span>⚡ ASEGURAR PROTOCOLO</span>
+          <span class="font-black">${isMayoristaActivo ? '👑 ' : ''}${renderPrecioElite(activePrice)}</span>
+        `;
+      }
+    }
+
+    function cerrarDetalleCombo() {
+      const overlay = document.getElementById('detalleComboOverlay');
+      overlay.classList.add('opacity-0');
+      setTimeout(() => {
+        overlay.classList.add('hidden');
+        document.getElementById('detalleComboVideo').src = '';
+      }, 300);
+    }
+
+    document.getElementById('btnCerrarDetalleCombo').addEventListener('click', cerrarDetalleCombo);
+    document.getElementById('btnDetalleComboAgregarCarrito').addEventListener('click', () => {
+      const combo = state.comboDetalleActual;
+      if (!combo) return;
+
+      const publico = getPrecioPublicoCombo(combo);
+      const mayorista = getPrecioMayoristaCombo(combo);
+      const activePrice = (state.isMayorista && mayorista > 0) ? mayorista : publico;
+
+      agregarAlCarrito({
+        tipo: 'COMBO',
+        id: combo.ID_COMBOS || combo.ID_COMBO,
+        slug: combo.SLUG_COMBO || combo.SLUG,
+        nombre: combo.NOMBRE_COMBO || combo.NOMBRE,
+        imagen: combo.IMAGEN_URL,
+        precio: activePrice,
+        precioBase: publico
+      });
+
+      mostrarToastBasico('Stack VIP añadido. Prepárate para el siguiente nivel.');
+      cerrarDetalleCombo();
+    });
+
+    document.getElementById('btnAbrirMayorista').addEventListener('click', () => {
+      const overlay = document.getElementById('modalMayoristaOverlay');
+      document.getElementById('inputClaveMayorista').value = '';
+      document.getElementById('errorMayorista').classList.add('hidden');
+      overlay.classList.remove('hidden');
+      requestAnimationFrame(() => {
+        overlay.classList.remove('opacity-0');
+        overlay.querySelector('div').classList.remove('scale-95');
+      });
+    });
+
+    function cerrarModalMayorista() {
+      const overlay = document.getElementById('modalMayoristaOverlay');
+      overlay.classList.add('opacity-0');
+      overlay.querySelector('div').classList.add('scale-95');
+      setTimeout(() => overlay.classList.add('hidden'), 300);
+    }
+    
+    document.getElementById('btnCerrarMayorista').addEventListener('click', cerrarModalMayorista);
+
+    document.getElementById('btnConfirmarMayorista').addEventListener('click', async () => {
+      const input = document.getElementById('inputClaveMayorista').value.trim();
+      const errorBox = document.getElementById('errorMayorista');
+
+      errorBox.classList.add('hidden');
+      if (!input) {
+        errorBox.classList.remove('hidden');
+        return;
+      }
+
+      try {
+        const result = await fetchJSON(API_BASE, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            action: 'validateMayorista',
+            mayoristaToken: input
+          })
+        });
+
+        if (result.valid) {
+          state.isMayorista = true;
+          sessionStorage.setItem('hc_is_mayorista', 'true');
+
+          state.carrito = [];
+          renderCarrito();
+          document.getElementById('cartPanelOverlay').classList.add('hidden');
+
+          mostrarToastBasico('Membresía Elite Activada 👑');
+          cerrarModalMayorista();
+
+          document.getElementById('badgeMayorista').classList.remove('hidden');
+          document.getElementById('btnSalirMayorista').classList.remove('hidden');
+          document.getElementById('btnAbrirMayorista').classList.add('hidden');
+
+          applyInitDataToUI();
+          aplicarFiltros();
+        } else {
+          errorBox.classList.remove('hidden');
+        }
+      } catch (err) {
+        // Se remueve el console.error(err) para evitar mostrar un error falso en la consola 
+        // cuando el usuario ingresa un código inválido y el backend responde con status: error.
+        errorBox.classList.remove('hidden');
+      }
+    });
+
+    document.getElementById('btnSalirMayorista').addEventListener('click', () => {
+      state.isMayorista = false;
+      sessionStorage.removeItem('hc_is_mayorista');
+      
+      state.carrito = [];
+      renderCarrito();
+      document.getElementById('cartPanelOverlay').classList.add('hidden');
+
+      mostrarToastBasico('Modo Público Restaurado');
+      document.getElementById('badgeMayorista').classList.add('hidden');
+      document.getElementById('btnSalirMayorista').classList.add('hidden');
+      document.getElementById('btnAbrirMayorista').classList.remove('hidden');
+      
+      applyInitDataToUI();
+      aplicarFiltros();
+    });
+
+    function setupCartUI() {
+      const floatingBtn = document.getElementById('floatingCartButton');
+      const overlay = document.getElementById('cartPanelOverlay');
+      const btnCerrar = document.getElementById('btnCerrarCarrito');
+      const btnSeguir = document.getElementById('btnSeguirComprando');
+      
+      floatingBtn.addEventListener('click', () => overlay.classList.remove('hidden'));
+      const closeCart = () => overlay.classList.add('hidden');
+      btnCerrar.addEventListener('click', closeCart);
+      btnSeguir.addEventListener('click', closeCart);
+      
+      document.getElementById('btnVaciarCarrito').addEventListener('click', () => { 
+        state.carrito = []; 
+        renderCarrito(); 
+        closeCart();
+        mostrarToastBasico('🧹 Selección borrada. Reinicia tu estrategia.'); 
+      });
+      document.getElementById('btnWhatsAppCarrito').addEventListener('click', enviarCarritoWhatsApp);
+      renderCarrito();
+    }
+
+    function agregarAlCarrito(item) {
+      const key = getItemKey(item);
+      const existente = state.carrito.find(i => i.key === key);
+      if (existente) existente.cantidad += 1;
+      else { item.cantidad = 1; item.key = key; state.carrito.push(item); }
+      renderCarrito();
+      const btn = document.getElementById('floatingCartButton');
+      btn.classList.add('scale-105');
+      setTimeout(() => btn.classList.remove('scale-105'), 200);
+    }
+
+    function renderCarrito() {
+      const container = document.getElementById('cartItemsContainer');
+      const lblTotal = document.getElementById('cartTotalLabel');
+      const lblFloat = document.getElementById('floatingCartLabel');
+      container.innerHTML = '';
+      let total = 0, count = 0;
+
+      const metrics = getCartMetrics();
+
+      if (state.carrito.length) {
+        const resumen = document.createElement('div');
+        resumen.className = 'rounded-2xl border border-gray-200 dark:border-white/10 bg-gray-50 dark:bg-white/5 p-4 mb-4 animate-fadeIn';
+        resumen.innerHTML = `
+          <p class="text-sm font-black text-gray-900 dark:text-white">${getCartHeaderCopy()}</p>
+          <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">
+            Revisaremos tu arsenal y confirmaremos tus datos por WhatsApp para máxima seguridad.
+          </p>
+
+          ${
+            state.isMayorista
+            ? `
+              <div class="grid grid-cols-3 gap-2 mt-4">
+                <div class="rounded-xl bg-white dark:bg-black/30 border border-gray-200 dark:border-white/10 p-2 sm:p-3 flex flex-col justify-center text-center">
+                  <p class="text-[9px] uppercase font-black text-gray-400">Tu Costo</p>
+                  <p class="text-xs sm:text-sm font-black text-gray-900 dark:text-white leading-none mt-1 truncate">${renderPrecioElite(metrics.total)}</p>
+                </div>
+                <div class="rounded-xl bg-white dark:bg-black/30 border border-gray-200 dark:border-white/10 p-2 sm:p-3 flex flex-col justify-center text-center">
+                  <p class="text-[9px] uppercase font-black text-gray-400">PVP Sugerido</p>
+                  <p class="text-xs sm:text-sm font-black text-gray-900 dark:text-white leading-none mt-1 truncate">${renderPrecioElite(metrics.publico)}</p>
+                </div>
+                <div class="rounded-xl bg-emerald-50 dark:bg-emerald-500/10 border border-emerald-200 dark:border-emerald-500/20 p-2 sm:p-3 flex flex-col justify-center text-center shadow-inner">
+                  <p class="text-[9px] uppercase font-black text-emerald-600 dark:text-emerald-400">Tú Ganas</p>
+                  <p class="text-xs sm:text-sm font-black text-emerald-600 dark:text-emerald-400 leading-none mt-1 truncate">${renderPrecioElite(metrics.ganancia)}</p>
+                </div>
+              </div>
+            `
+            : `
+              <div class="mt-4 rounded-xl bg-white dark:bg-black/30 border border-gray-200 dark:border-white/10 p-3">
+                <p class="text-xs font-bold text-gray-600 dark:text-gray-300">
+                  Aún estás a tiempo de resolver dudas finales con nuestro experto antes de pagar.
+                </p>
+              </div>
+            `
+          }
+        `;
+        container.appendChild(resumen);
+
+        const hayCombo = state.carrito.some(i => i.tipo === 'COMBO');
+        if (hayCombo) {
+          const tip = document.createElement('div');
+          tip.className = 'rounded-xl border border-amber-200 dark:border-amber-500/20 bg-amber-50 dark:bg-amber-500/10 p-3 mb-4';
+          tip.innerHTML = `
+            <p class="text-xs font-black text-amber-700 dark:text-amber-300 flex items-start gap-2">
+              <span>🔥</span>
+              <span>¡Excelente visión estratégica! Este stack VIP acelerará drásticamente tu proceso.</span>
+            </p>
+          `;
+          container.appendChild(tip);
+        }
+      }
+
+      state.carrito.forEach(item => {
+        const subtotal = (item.precio || 0) * (item.cantidad || 1);
+        total += subtotal; count += item.cantidad || 1;
+        const row = document.createElement('div');
+        row.className = 'flex items-center gap-4 p-3 bg-white dark:bg-white/5 rounded-xl border border-gray-100 dark:border-white/10 shadow-sm animate-fadeIn transition-colors';
+        row.innerHTML = `
+          <div class="w-16 h-16 rounded-lg bg-gray-50 dark:bg-black/30 border border-gray-100 dark:border-white/10 flex items-center justify-center shrink-0 p-1">
+            ${item.imagen ? `<img src="${item.imagen}" loading="lazy" decoding="async" class="w-full h-full object-contain" />` : '📦'}
+          </div>
+          <div class="flex-1 min-w-0">
+            <p class="text-xs text-gray-500 dark:text-gray-400 uppercase font-bold tracking-wider mb-0.5">${item.tipo}</p>
+            <h4 class="text-sm font-bold text-gray-900 dark:text-white leading-tight line-clamp-2 mb-1">${safeText(item.nombre)}</h4>
+            <div class="flex items-center justify-between mt-2">
+              <p class="text-sm font-bold text-hc-purple dark:text-hc-neon">${renderPrecioElite(subtotal)}</p>
+              <div class="flex items-center bg-gray-50 dark:bg-white/10 rounded-lg border border-gray-200 dark:border-transparent">
+                <button class="btn-menos px-3 py-1 text-gray-500 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white font-bold active:scale-95">-</button>
+                <span class="text-xs font-bold text-gray-900 dark:text-white w-6 text-center">${item.cantidad}</span>
+                <button class="btn-mas px-3 py-1 text-gray-500 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white font-bold active:scale-95">+</button>
+              </div>
+            </div>
+          </div>
+        `;
+        row.querySelector('.btn-mas').addEventListener('click', () => { item.cantidad++; renderCarrito(); });
+        row.querySelector('.btn-menos').addEventListener('click', () => { item.cantidad--; if (item.cantidad <= 0) state.carrito = state.carrito.filter(i => i !== item); renderCarrito(); });
+        container.appendChild(row);
+      });
+
+      if (!state.carrito.length) {
+        container.innerHTML = `<div class="flex flex-col items-center justify-center h-48 text-gray-400 dark:text-gray-600"><span class="text-4xl mb-3 opacity-20">🛒</span><p class="text-sm font-medium">Aún no has armado tu estrategia.</p></div>`;
+      }
+      const strTotal = renderPrecioElite(total);
+      lblTotal.innerHTML = strTotal;
+      lblFloat.innerHTML = `Asegurar (${count}) · ${strTotal}`;
+
+      const floatingWa = document.getElementById('floatingWhatsAppButton');
+      if (floatingWa && floatingWa.getAttribute('href') !== '#') {
+        if (state.carrito.length === 0) {
+          floatingWa.classList.remove('hidden');
+        } else {
+          floatingWa.classList.add('hidden');
+        }
+      }
+      
+      updateFloatingButtons();
+      updatePanelMayorista();
+    }
+
+    function updatePanelMayorista() {
+      const panel = document.getElementById("panelMayorista");
+
+      if (!state.isMayorista || state.carrito.length === 0) {
+        panel.classList.add("hidden");
+        return;
+      }
+
+      let costoNeto = 0;
+      let sugeridoPublico = 0;
+
+      state.carrito.forEach(item => {
+        const qty = item.cantidad || 1;
+        costoNeto += (item.precio || 0) * qty; 
+        sugeridoPublico += (item.precioBase || item.precio || 0) * qty; 
+      });
+
+      const ganancia = sugeridoPublico - costoNeto;
+
+      document.getElementById("mCosto").innerHTML = renderPrecioElite(costoNeto);
+      document.getElementById("mPublico").innerHTML = renderPrecioElite(sugeridoPublico);
+      document.getElementById("mGanancia").innerHTML = renderPrecioElite(ganancia);
+
+      panel.classList.remove("hidden");
+    }
+
+    function enviarCarritoWhatsApp() {
+      if (!state.carrito.length) { mostrarToastBasico('Debes seleccionar al menos un producto para tu estrategia.'); return; }
+      
+      const whatsappCore = isConfigNegocioVisible('WHATSAPP_CORE')
+        ? getConfigNegocioText('WHATSAPP_CORE', '')
+        : '';
+      const phone = (whatsappCore || '').replace(/[^0-9]/g, '');
+      if (!phone) { 
+        mostrarToastBasico('Error: Línea de atención temporalmente no disponible.'); 
+        return; 
+      }
+
+      const nombreNegocio = isConfigNegocioVisible('NOMBRE_NEGOCIO')
+        ? getConfigNegocioText('NOMBRE_NEGOCIO', 'HC FITNESS')
+        : 'HC FITNESS';
+
+      let msg = `Hola equipo de *${nombreNegocio}*, quiero asegurar mi protocolo deportivo:\n\n`;
+      if (state.isMayorista) {
+        msg = `👑 *NUEVA ORDEN MEMBRESÍA ELITE*\nHola *${nombreNegocio}*, aquí está mi orden corporativa para procesamiento:\n\n`;
+      }
+
+      state.carrito.forEach(i => {
+        const lineTotal = (i.precio || 0) * (i.cantidad || 1);
+        msg += `▪ ${i.cantidad}x ${i.nombre} ($${formatearPrecio(lineTotal)})\n`;
+      });
+      const total = state.carrito.reduce((acc, i) => acc + ((i.precio || 0) * (i.cantidad || 1)), 0);
+      msg += `\n*INVERSIÓN TOTAL: $${formatearPrecio(total)}*`;
+
+      const mensajePedido = isConfigNegocioVisible('MENSAJE_PEDIDO')
+        ? getConfigNegocioText('MENSAJE_PEDIDO', 'Quedo a la espera de la confirmación y datos de pago.')
+        : 'Quedo a la espera de la confirmación y datos de pago.';
+
+      msg += `\n\n${mensajePedido}`;
+      window.open(`https://wa.me/${phone}?text=${encodeURIComponent(msg)}`, '_blank');
+    }
+
+    function mostrarToastBasico(msg) {
+      const toast = document.getElementById('toastNotificacion');
+      if (!toast) return;
+
+      toast.innerHTML = `
+        <div class="px-4 py-3 rounded-2xl bg-gray-900 dark:bg-white text-white dark:text-black text-sm font-bold shadow-2xl border border-white/10 dark:border-black/10 animate-fadeIn">
+          ${safeText(msg)}
+        </div>
+      `;
+
+      toast.classList.remove('hidden');
+
+      clearTimeout(toast._hideTimer);
+      toast._hideTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.innerHTML = '';
+      }, 2200);
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape') return;
+      // if (!document.getElementById('modalVariantesOverlay').classList.contains('hidden')) cerrarModalVariantes();
+      if (!document.getElementById('modalMayoristaOverlay').classList.contains('hidden')) cerrarModalMayorista();
+      else if (!document.getElementById('detalleProductoOverlay').classList.contains('hidden')) cerrarDetalleProducto();
+      else if (!document.getElementById('detalleComboOverlay').classList.contains('hidden')) cerrarDetalleCombo();
+      else if (!document.getElementById('cartPanelOverlay').classList.contains('hidden')) document.getElementById('cartPanelOverlay').classList.add('hidden');
+    });
+
+    // document.getElementById('modalVariantesOverlay').addEventListener('click', (e) => { if (e.target === e.currentTarget) cerrarModalVariantes(); });
+    document.getElementById('modalMayoristaOverlay').addEventListener('click', (e) => { if (e.target === e.currentTarget) cerrarModalMayorista(); });
+    document.getElementById('detalleProductoOverlay').addEventListener('click', (e) => { if (e.target === e.currentTarget) cerrarDetalleProducto(); });
+    document.getElementById('detalleComboOverlay').addEventListener('click', (e) => { if (e.target === e.currentTarget) cerrarDetalleCombo(); });
+    document.getElementById('cartPanelOverlay').addEventListener('click', (e) => { if (e.target === e.currentTarget) document.getElementById('cartPanelOverlay').classList.add('hidden'); });
+
+  </script>
+</body>
+</html>
