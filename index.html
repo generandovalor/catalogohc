@@ -190,7 +190,6 @@
   }
   </script>
 </head>
-
 <body class="min-h-screen flex flex-col">
   <!-- OVERLAY DE CARGA CON CRONÓMETRO -->
   <div id="loadingOverlay" class="hidden fixed inset-0 z-50 flex flex-col items-center justify-center bg-white/90 dark:bg-black/90 transition-opacity transition-colors duration-300">
@@ -206,21 +205,17 @@
 
   <!-- APP ROOT -->
   <div id="appRoot" class="max-w-6xl mx-auto px-4 pb-32 pt-6 space-y-8">
-    
     <section class="max-w-4xl mx-auto text-center space-y-5">
       <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-hc-neon/10 border border-hc-neon/30 text-hc-purple text-[11px] font-black uppercase tracking-wider">
         <span>📦</span>
         <span>Catálogo oficial HC Fitness</span>
       </div>
-
       <h2 class="text-3xl sm:text-5xl font-black text-gray-900 dark:text-white tracking-tight leading-[1.05]">
         Encuentra el suplemento ideal para tu objetivo
       </h2>
-
       <p class="text-sm sm:text-lg font-medium text-gray-600 dark:text-gray-400 leading-relaxed max-w-3xl mx-auto">
         Filtra por volumen, definición, salud y rendimiento. Descubre proteínas, creatinas, aminoácidos, quemadores y combos recomendados según tu nivel y momento de uso.
       </p>
-
       <div class="flex flex-wrap justify-center gap-2 pt-1">
         <span class="px-3 py-1.5 rounded-full bg-gray-100 dark:bg-white/5 text-xs font-bold text-gray-700 dark:text-gray-200 border border-gray-200 dark:border-white/10">Proteínas</span>
         <span class="px-3 py-1.5 rounded-full bg-gray-100 dark:bg-white/5 text-xs font-bold text-gray-700 dark:text-gray-200 border border-gray-200 dark:border-white/10">Creatinas</span>
@@ -302,7 +297,6 @@
 
     <!-- 🔥 NUEVO MOTOR DE DECISIÓN (CRO + PAS FRAMEWORK) 🔥 -->
     <section id="funnelSection" class="space-y-8 py-6 border-b border-gray-100 dark:border-white/10 transition-colors">
-      
       <!-- PASO 1: RUTA DE COMPRA -->
       <div class="space-y-4">
         <div class="text-center sm:text-left space-y-2">
@@ -605,7 +599,12 @@
             <span id="detalleProductoMarca" class="text-[10px] sm:text-xs font-black text-hc-purple dark:text-hc-neon uppercase tracking-widest bg-purple-50 dark:bg-white/5 px-3 py-1.5 rounded-lg border border-purple-100 dark:border-transparent"></span>
             <span id="detalleProductoBadgeDestacado" class="hidden bg-yellow-400 text-black text-[10px] font-black px-2 py-1 rounded-md uppercase tracking-wider shadow-sm">🔥 Bestseller</span>
           </div>
-          <button id="btnCerrarDetalleProducto" class="w-9 h-9 flex items-center justify-center rounded-full bg-gray-100 dark:bg-white/10 text-gray-600 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-white/20 transition flex-shrink-0 font-bold text-lg active:scale-95">✕</button>
+          <div class="flex items-center gap-2">
+            <button id="btnCompartirProducto" title="Compartir este suplemento" class="w-9 h-9 flex items-center justify-center rounded-full bg-gray-100 dark:bg-hc-neon text-gray-600 dark:text-black hover:bg-gray-200 transition active:scale-95 shrink-0">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>
+            </button>
+            <button id="btnCerrarDetalleProducto" class="w-9 h-9 flex items-center justify-center rounded-full bg-gray-100 dark:bg-white/10 text-gray-600 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-white/20 transition flex-shrink-0 font-bold text-lg active:scale-95">✕</button>
+          </div>
         </header>
 
         <div class="flex-1 overflow-y-auto scrollbar-thin bg-gray-50 dark:bg-slate-950 pb-20 sm:pb-0">
@@ -932,7 +931,8 @@
       }
 
       const qp = new URLSearchParams(window.location.search);
-      return String(qp.get('slug') || '').trim().toLowerCase();
+      const param = qp.get('p') || qp.get('slug') || '';
+      return String(param).trim().toLowerCase();
     }
 
     function buildProductoUrl(slug) {
@@ -991,9 +991,11 @@
       if(!val) return 0;
       return Number(String(val).replace(/[^0-9.]/g,"")) || 0;
     }
+    
     function escapeHTML(str) {
       return String(str ?? '').replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;').replaceAll("'", '&#039;');
     }
+    
     function sanitizeUrl(url) {
       try {
         const u = new URL(String(url ?? ''), window.location.href);
@@ -1001,6 +1003,7 @@
         return '';
       } catch { return ''; }
     }
+    
     function safeText(v) { return escapeHTML(v ?? ''); }
     function safeImg(url) { return sanitizeUrl(url); }
 
@@ -1551,11 +1554,7 @@
           setTimeout(refreshCall, 3000);
         }
 
-        const slug = getSlugFromUrl();
-        if (slug) {
-          await hydrateProductoDesdeSlug(slug, true);
-          abrirDetalleProducto(slug, { fromUrl: true });
-        }
+        await manejarAperturaDesdeUrl();
 
         return;
       }
@@ -1578,11 +1577,7 @@
         loadingOverlay.classList.add('hidden');
       }
 
-      const slug = getSlugFromUrl();
-      if (slug) {
-        await hydrateProductoDesdeSlug(slug, true);
-        abrirDetalleProducto(slug, { fromUrl: true });
-      }
+      await manejarAperturaDesdeUrl();
     }
 
     async function fetchDataFromBackend(isSilent) {
@@ -2834,11 +2829,9 @@
 
         return `
           <div class="border border-gray-200 dark:border-white/10 rounded-2xl p-3 flex gap-4 items-center bg-gray-50 dark:bg-black/40 hover:border-hc-neon dark:hover:border-hc-neon transition-colors cursor-pointer group" onclick="agregarDesdeCross('${p.id}')">
-
             <div class="w-16 h-16 rounded-xl bg-white border border-gray-100 dark:border-transparent p-1 flex shrink-0 shadow-sm">
               <img src="${safeImg(p.imagen)}" loading="lazy" decoding="async" class="w-full h-full object-contain"/>
             </div>
-
             <div class="flex-1 min-w-0">
               <p class="text-xs font-bold text-gray-900 dark:text-white line-clamp-2 pr-2">
                 ${safeText(p.nombre)}
@@ -2852,11 +2845,9 @@
                 ${renderPrecioElite(activePrice)}
               </p>
             </div>
-
             <button class="w-10 h-10 flex items-center justify-center rounded-xl bg-gray-900 dark:bg-hc-neon text-white dark:text-black font-black group-hover:scale-110 transition transform shadow-md shrink-0 mr-1 active:scale-95">
               ➕
             </button>
-
           </div>
         `;
       }).join('');
@@ -3749,6 +3740,47 @@
     document.getElementById('detalleComboOverlay').addEventListener('click', (e) => { if (e.target === e.currentTarget) cerrarDetalleCombo(); });
     document.getElementById('cartPanelOverlay').addEventListener('click', (e) => { if (e.target === e.currentTarget) document.getElementById('cartPanelOverlay').classList.add('hidden'); });
 
+    async function manejarAperturaDesdeUrl() {
+      const productSlug = getSlugFromUrl();
+
+      if (productSlug) {
+        console.log("🚀 Detectado link de WhatsApp o ruta para:", productSlug);
+        // Aseguramos que el producto esté cargado y abrimos el modal
+        await hydrateProductoDesdeSlug(productSlug, true);
+        abrirDetalleProducto(productSlug, { fromUrl: true });
+      }
+    }
+
+    const btnCompartir = document.getElementById('btnCompartirProducto');
+    if (btnCompartir) {
+      btnCompartir.onclick = async () => {
+        const cur = state.productoDetalleActual;
+        if (!cur || !cur.core) return;
+        
+        const p = cur.core;
+        const shareData = {
+          title: `${p.nombre} | HC Fitness`,
+          text: `Mira este suplemento en el catálogo: ${p.nombre}`,
+          // Compartimos la URL SSG para que WhatsApp muestre la imagen
+          url: `https://catalogo.suplementoshc.com/producto/${p.slug.toLowerCase()}/`
+        };
+
+        try {
+          if (navigator.share) {
+            await navigator.share(shareData); // Abre menú nativo en celular
+          } else {
+            // Fallback para PC: Copiar link
+            const temp = document.createElement("input");
+            document.body.appendChild(temp);
+            temp.value = shareData.url;
+            temp.select();
+            document.execCommand("copy");
+            document.body.removeChild(temp);
+            mostrarToastBasico("¡Enlace copiado para compartir!");
+          }
+        } catch (err) { console.log(err); }
+      };
+    }
   </script>
 </body>
 </html>

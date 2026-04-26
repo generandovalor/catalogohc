@@ -28,7 +28,7 @@ async function runBuild() {
   try {
     const data = await fetchJson(APPS_SCRIPT_URL);
     
-    // Usamos process.cwd() para asegurar que escribimos en la carpeta donde Netlify está trabajando
+    // Usamos process.cwd() para escribir exactamente donde Netlify está trabajando
     const baseDir = process.cwd(); 
     const productosDir = path.join(baseDir, 'producto');
 
@@ -36,18 +36,20 @@ async function runBuild() {
         fs.mkdirSync(productosDir, { recursive: true });
     }
 
-    // Guardar data.json
+    // 1. Guardar data.json local para velocidad
     fs.writeFileSync(path.join(baseDir, 'data.json'), JSON.stringify(data));
     console.log("✅ data.json actualizado en: " + path.join(baseDir, 'data.json'));
 
+    // 2. Preparar el Sitemap para Google
     let sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n`;
     sitemapXml += `  <url><loc>${SITE_DOMAIN}/</loc><changefreq>daily</changefreq><priority>1.0</priority></url>\n`;
 
     const productos = data.catData?.catalogo || [];
-    console.log(`🏭 Fabricando ${productos.length} páginas estáticas...`);
+    console.log(`🏭 Fabricando ${productos.length} páginas estáticas para redes sociales...`);
 
     productos.forEach(prod => {
-      const slug = prod.SLUG || prod.id;
+      // Forzamos minúsculas para evitar errores 404
+      const slug = String(prod.SLUG || prod.id || '').toLowerCase().trim();
       if (!slug) return;
 
       const prodFolder = path.join(productosDir, slug);
@@ -57,6 +59,7 @@ async function runBuild() {
       const imagen = prod.IMAGEN_PRINCIPAL_URL || "";
       const descripcion = prod.DESCRIPCION_CORTA || "Calidad y rendimiento en suplementación.";
 
+      // Plantilla optimizada para WhatsApp, Facebook y Google
       const htmlContent = `<!DOCTYPE html>
 <html lang="es">
 <head>
@@ -64,17 +67,21 @@ async function runBuild() {
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>${nombre} | HC Fitness</title>
     <meta name="description" content="${descripcion}">
+    
+    <!-- Meta Tags para Redes Sociales (Open Graph) -->
     <meta property="og:title" content="${nombre}">
     <meta property="og:description" content="${descripcion}">
     <meta property="og:image" content="${imagen}">
     <meta property="og:url" content="${SITE_DOMAIN}/producto/${slug}/">
     <meta property="og:type" content="product">
+    
+    <!-- Redirección inteligente al index.html con el parámetro -->
     <script>window.location.replace('/?p=${slug}');</script>
 </head>
 <body style="background:#000;color:#fff;text-align:center;padding-top:100px;font-family:sans-serif;">
     <img src="${imagen}" width="180" style="border-radius:15px;border:2px solid #E2FF00;"><br>
     <h1>${nombre}</h1>
-    <p>Cargando detalles del catálogo...</p>
+    <p>Conectando con el catálogo...</p>
 </body>
 </html>`;
 
@@ -84,7 +91,7 @@ async function runBuild() {
 
     sitemapXml += `</urlset>`;
     fs.writeFileSync(path.join(baseDir, 'sitemap.xml'), sitemapXml);
-    console.log("🗺️ sitemap.xml generado con éxito en: " + path.join(baseDir, 'sitemap.xml'));
+    console.log("🗺️ sitemap.xml generado con éxito.");
 
   } catch (error) {
     console.error("❌ ERROR CRÍTICO EN EL BUILD:", error);
